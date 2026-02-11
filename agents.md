@@ -1,75 +1,1139 @@
-# Skills Central - Agent Context & Learnings
+# Skills Central - Agent Context & Base Requirements
 
 **Document Purpose:** Preserve context, decisions, and learnings for future development sessions.  
-**Last Updated:** February 10, 2026  
-**Project Status:** Enhanced Architecture & Wireframes Complete ✅
+**Last Updated:** February 11, 2026  
+**Project Status:** Base Context Definition - Core Requirements ✅
 
 ---
 
 ## 1. Project Overview
 
 ### What is Skills Central?
-An enterprise skills management platform that enables:
-- **Employees** to self-assess skills, discover learning paths, earn achievements
-- **Managers** to review team assessments, identify gaps, track development
-- **Organization** to gain visibility into workforce capabilities
+An enterprise skills management platform focused on core assessment workflow:
+- **System Admin** manages the platform, creates and maintains skills and roles
+- **Employees** self-assess their skills against their assigned roles
+- **Managers** review and validate employee self-assessments for their direct reports
+- **Organization** gains visibility into workforce capabilities and skill gaps
 
-### Key Differentiators
-1. **Real-time Collaboration** - Live presence, comments, manager/employee sync (SignalR)
-2. **AI-Powered Recommendations** - Personalized learning paths, course suggestions (Azure OpenAI)
-3. **Gamification** - Badges, leaderboards, achievements with opt-out privacy
-4. **Social Learning** - Endorsements, mentoring connections, skill marketplace
+### Core Principles
+1. **CLEAN Code Architecture** - Clear separation of concerns, readable, maintainable
+2. **SOLID Principles** - Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion
+3. **Context-Based Decisions** - No hallucinated features; all decisions are user-confirmed
+4. **Security-First** - Role-based access control, managers only see their employees
 
-### Target Users (8-week V1 Pilot)
-- **5 employees** from Product Engineering team
-- **3 managers** (Product Owner, Engineering Lead, QA Lead)
-- **1 HR representative** (Talent Manager)
-
----
-
-## 2. Technology Stack (Validated)
-
-### Frontend
-- **Framework:** React 18.2 with TypeScript
-- **State Management:** Redux Toolkit + React Query
-- **UI Library:** Material-UI (MUI) v5
-- **Real-time:** @microsoft/signalr client
-- **Forms:** React Hook Form + Yup validation
-- **Routing:** React Router v6
-
-### Backend
-- **Framework:** ASP.NET Core 8.0 (C#)
-- **API:** RESTful + GraphQL (Hot Chocolate)
-- **Real-time:** SignalR hubs
-- **Auth:** Azure AD B2C (OAuth 2.0 + OIDC)
-- **ORM:** Entity Framework Core 8.0
-
-### Database
-- **Primary:** Azure SQL Database
-- **Schema:** 15 tables (Users, Skills, Assessments, LearningPaths, Achievements, etc.)
-- **Indexes:** 8 composite indexes for performance
-- **Relationships:** Soft deletes, audit trails (CreatedAt, ModifiedAt)
-
-### Cloud Infrastructure
-- **Platform:** Azure (PaaS-first)
-- **Compute:** Azure App Service (Web Apps)
-- **Database:** Azure SQL Database (Standard S1 tier for pilot)
-- **Storage:** Azure Blob Storage (course materials, certificates)
-- **Monitoring:** Application Insights
-- **AI Services:** Azure OpenAI Service (gpt-4, text-embedding-ada-002)
-
-### DevOps
-- **CI/CD:** Azure DevOps Pipelines
-- **Repo:** Azure Repos (Git)
-- **Testing:** xUnit, Jest, Playwright
-- **Code Quality:** SonarQube
+### Core Use Cases
+1. **System Admin**: Create products, define skills, define roles, assign skills to roles
+2. **Employee**: View assigned roles, self-assess skills, track assessment history
+3. **Manager**: View direct reports, review completed self-assessments, provide ratings and feedback
 
 ---
 
-## 3. Architecture Documents Created
+## 2. Sub-Context Reference System
 
-### 📄 01_System_Architecture_Enhanced.md
-**Status:** ✅ Complete (3500+ lines)
+**Purpose:** Optimize token usage by loading only relevant context for specific tasks.
+
+### Available Sub-Contexts
+
+#### 📊 Database Context
+- **File:** `/prj_skills/docs/context/database-context.md`
+- **Use When:** Working on database schema, migrations, EF Core configuration, or SQL queries
+- **DO NOT USE:** For frontend or API-only work
+- **Contains:** 
+  - Complete table schemas with SQL
+  - Entity relationships and constraints
+  - EF Core configuration examples
+  - Common queries and optimization patterns
+
+#### ⚙️ Backend Context
+- **File:** `/prj_skills/docs/context/backend-context.md`
+- **Use When:** Working on API endpoints, business logic, services, or middleware
+- **DO NOT USE:** For frontend or database schema work
+- **Contains:**
+  - Clean Architecture structure
+  - RESTful API endpoint specifications
+  - Service layer implementations
+  - Validation, error handling, testing patterns
+
+#### 🎨 Frontend Context
+- **File:** `/prj_skills/docs/context/frontend-context.md`
+- **Use When:** Working on React components, UI, styling, or frontend logic
+- **DO NOT USE:** For backend or database work
+- **Contains:**
+  - React component examples
+  - TypeScript type definitions
+  - API service layer (axios)
+  - Custom hooks and routing
+
+### When to Load Sub-Context
+
+**Decision Tree:**
+
+```
+Question: What am I working on?
+
+├─ Database schema changes?
+│  └─ Load: database-context.md ONLY
+│
+├─ API endpoint or business logic?
+│  └─ Load: backend-context.md ONLY
+│  └─ (If schema needed: Also load database-context.md)
+│
+├─ React component or UI?
+│  └─ Load: frontend-context.md ONLY
+│
+└─ Full-stack feature?
+   └─ Load contexts incrementally:
+      1. Start with backend-context.md (API design)
+      2. Add database-context.md if schema changes needed
+      3. Add frontend-context.md for UI implementation
+```
+
+### Token Efficiency Guidelines
+
+1. **Start Small:** Load only the sub-context you need
+2. **Add Incrementally:** If more context needed, load additional files
+3. **Reference agents.md First:** Always read this file for decisions and requirements
+4. **Avoid Redundant Loading:** Don't load all three contexts if working on single layer
+
+**Example:**
+- ❌ Bad: Load all 3 contexts to add a new API endpoint
+- ✅ Good: Load backend-context.md only, reference database schema in agents.md Section 3.2
+
+---
+
+## 3. Core Domain Model (User Requirements)
+
+### 3.1 Personas & Roles
+
+#### System Administrator
+**Responsibilities:**
+- Manage products (organizational units/departments)
+- Create and maintain skills catalog
+- Define roles (job positions)
+- Assign skills to roles with target proficiency levels
+- Manage users and assign roles to employees
+
+**Access Level:** Full system access
+
+#### Manager
+**Responsibilities:**
+- View direct reports only
+- Review employee self-assessments (after employee submission)
+- Provide ratings and feedback on employee skills
+- Track team skill development
+
+**Access Level:** Limited to direct reports only (enforced via ManagerId relationship)
+
+**Key Constraint:** Managers CANNOT see employees who don't report to them
+
+#### Employee
+**Responsibilities:**
+- View assigned roles
+- Self-assess skills for each role
+- Submit assessments for manager review
+- View assessment history and feedback
+
+**Access Level:** Own data only (assessments, profile, feedback)
+
+### 3.2 Core Entities
+
+#### 1. Product
+Represents organizational units or departments
+- **Attributes:** ProductId, Name, Description, IsActive
+- **Purpose:** Organize skills and roles by business area
+- **Relationships:** Has many Skills, Has many Roles
+
+#### 2. Skill
+Individual competency that can be measured
+- **Attributes:** SkillId, ProductId, Name, Description, RatingScaleMax (default 5)
+- **Purpose:** Catalog of measurable competencies
+- **Relationships:** Belongs to one Product, Assigned to many Roles via RoleSkills
+
+**Rating Mechanism:**
+- Skills have a configurable RatingScaleMax that can be updated periodically (e.g., 5 or 10)
+- Employees rate themselves from 1 to RatingScaleMax
+- Managers rate employees from 1 to RatingScaleMax
+- No target proficiency levels - ratings capture current capability only
+
+#### 3. Role
+Job position with required skills
+- **Attributes:** RoleId, ProductId, Name, Description, IsActive
+- **Purpose:** Define job positions and their skill requirements
+- **Uniqueness:** Each role is unique and assignable to multiple employees
+- **Relationships:** Belongs to one Product, Has many Skills via RoleSkills, Assigned to many Employees via UserRoles
+
+#### 4. RoleSkills (Junction Table)
+Defines which skills are required for a role
+- **Attributes:** RoleSkillId, RoleId, SkillId, IsMandatory
+- **Purpose:** Map skills to roles
+- **Key Design:** No target proficiency levels - assessments focus on current capability only
+
+#### 5. User (Employee/Manager)
+System user - can be employee, manager, or both
+- **Attributes:** UserId, Email, FirstName, LastName, ManagerId, CoManagerId, IsActive
+- **Purpose:** Represent all system users
+- **Relationships:** 
+  - Self-referential: ManagerId → UserId (defines primary reporting structure)
+  - Self-referential: CoManagerId → UserId (defines secondary reporting structure)
+  - Has many Roles via UserRoles
+  - Has many Assessments
+  - As Manager: Has many direct reports (Users where ManagerId = this UserId OR CoManagerId = this UserId)
+
+**Key Constraint:** One user can have multiple roles (e.g., Senior Developer + Tech Lead)
+**Manager Structure:** Employee has one primary manager (ManagerId) and optionally one co-manager (CoManagerId)
+
+#### 6. UserRoles (Junction Table)
+Assigns roles to employees
+- **Attributes:** UserRoleId, UserId, RoleId, AssignedDate, IsActive
+- **Purpose:** Track which roles are assigned to which employees
+- **Key Design:** Employees can have multiple active roles simultaneously
+
+#### 7. Assessment
+Employee self-assessment for a specific role
+- **Attributes:** AssessmentId, UserId, RoleId, Status, SubmittedDate, CreatedDate
+- **Status Values:** Draft, Submitted, UnderReview, Reviewed
+- **Purpose:** Track self-assessment workflow
+- **Relationships:** 
+  - Belongs to one User (employee)
+  - Belongs to one Role (being assessed)
+  - Has many AssessmentSkills (individual skill ratings)
+  - Has one ManagerReview (after submission)
+
+#### 8. AssessmentSkills
+Individual skill ratings within an assessment
+- **Attributes:** AssessmentSkillId, AssessmentId, SkillId, SelfRating, EmployeeComments
+- **Purpose:** Store employee's self-rating for each skill in the role
+- **Validation:** SelfRating must be between 1 and Skill.RatingScaleMax
+- **Relationships:** Belongs to one Assessment, References one Skill
+
+#### 9. ManagerReview
+Manager's review of an employee assessment
+- **Attributes:** ManagerReviewId, AssessmentId, ManagerId, Status, ReviewDate, OverallComments
+- **Status Values:** Pending, InProgress, Completed
+- **Purpose:** Track manager review workflow and overall feedback
+- **Relationships:** 
+  - Belongs to one Assessment
+  - Belongs to one User (as manager)
+  - Has many ManagerReviewSkills (individual skill ratings)
+
+#### 10. ManagerReviewSkills
+Manager's rating for individual skills
+- **Attributes:** ManagerReviewSkillId, ManagerReviewId, SkillId, ManagerRating, ManagerComments
+- **Purpose:** Store manager's rating and feedback for each skill
+- **Validation:** ManagerRating must be between 1 and Skill.RatingScaleMax
+- **Relationships:** Belongs to one ManagerReview, References one Skill
+
+### 3.3 Entity Relationship Diagram (Simplified)
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    SKILLS_CENTRAL DOMAIN MODEL                   │
+│                                                                  │
+│  Product                                                         │
+│    │                                                            │
+│    ├──▶ Skills (1:N)                                           │
+│    │      │                                                     │
+│    │      └──▶ RoleSkills ◀── Roles (M:N with TargetLevel)    │
+│    │                 │           │                              │
+│    └──▶ Roles (1:N) ─┘           └──▶ UserRoles ◀── Users      │
+│                                         │            │ (M:N)    │
+│                                         │            │          │
+│                                         │        ManagerId ──┐  │
+│                                         │            │        │  │
+│                                         ▼            ▼        │  │
+│                                    Assessments ◀─────────────┘  │
+│                                         │                        │
+│                                         ├──▶ AssessmentSkills   │
+│                                         │                        │
+│                                         └──▶ ManagerReviews     │
+│                                                  │               │
+│                                                  └──▶ ManagerReviewSkills
+│                                                                  │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+**Key Relationships:**
+1. **Product → Skills (1:N):** Each product has many skills
+2. **Product → Roles (1:N):** Each product has many roles
+3. **Roles ↔ Skills (M:N via RoleSkills):** Roles require multiple skills, skills can be in multiple roles
+4. **Users ↔ Roles (M:N via UserRoles):** Employees can have multiple roles
+5. **Users → Users (1:N via ManagerId):** Self-referential for reporting structure
+6. **Users → Assessments (1:N):** Employees create multiple assessments
+7. **Roles → Assessments (1:N):** Assessments are role-specific
+8. **Assessments → AssessmentSkills (1:N):** Each assessment has ratings for multiple skills
+9. **Assessments → ManagerReview (1:1):** Each assessment has one manager review
+10. **ManagerReview → ManagerReviewSkills (1:N):** Manager rates multiple skills
+
+---
+
+## 4. Core User Workflows
+
+### 4.1 System Admin Workflow
+
+#### Create Product
+1. Navigate to Admin → Products
+2. Click "Add Product"
+3. Enter: Name, Description
+4. Save → Product is created with IsActive = true
+
+#### Define Skills
+1. Navigate to Admin → Skills
+2. Select Product
+3. Click "Add Skill"
+4. Enter: Name, Description, RatingScaleMax (default 5)
+5. Save → Skill is added to Product
+
+#### Define Roles
+1. Navigate to Admin → Roles
+2. Select Product
+3. Click "Add Role"
+4. Enter: Name, Description
+5. Save → Role is created
+
+#### Assign Skills to Role
+1. Navigate to Admin → Roles → Select Role
+2. Click "Manage Skills"
+3. Search and select Skills
+4. For each skill, set:
+   - IsMandatory (Yes/No): Required vs optional skill
+5. Save → RoleSkills records created
+
+#### Assign Roles to Employees
+1. Navigate to Admin → Users → Select Employee
+2. Click "Assign Role"
+3. Select Role(s) from dropdown
+4. Confirm → UserRoles records created
+
+### 4.2 Employee Workflow
+
+#### Self-Assessment
+1. Navigate to Dashboard
+2. View "My Roles" section (shows all assigned roles)
+3. Click "Start Assessment" for a specific role
+4. System loads all skills for that role (from RoleSkills)
+5. For each skill:
+   - View: Skill Name, Description
+   - Rate: Self-rating (1 to RatingScaleMax)
+   - Add: Optional comments
+6. Save Draft (can return later)
+7. Submit → Status changes to "Submitted", notification sent to Manager and CoManager (if assigned)
+
+### 4.3 Manager Workflow
+
+#### View Direct Reports
+1. Navigate to Manager Dashboard
+2. System filters: Users WHERE ManagerId = CurrentUserId OR CoManagerId = CurrentUserId
+3. Display list of direct reports
+4. For each: Show pending assessments count, indicate if primary or co-manager
+
+**Access Control:** Manager CANNOT see employees where (ManagerId ≠ CurrentUserId AND CoManagerId ≠ CurrentUserId)
+
+#### Review Assessment
+1. Navigate to Manager Dashboard → Pending Reviews
+2. Select Employee → Select Assessment
+3. View employee's self-assessment:
+   - Employee self-rating for each skill
+   - Employee comments
+4. For each skill:
+   - View employee's self-rating and comments
+   - Add manager rating (1 to RatingScaleMax)
+   - Add manager comments
+5. Add overall assessment comments
+6. Submit Review → Status changes to "Reviewed", notification sent to Employee
+
+**Note:** Both manager and co-manager can review the same assessment independently
+
+### 4.4 Assessment Status Flow
+
+```
+Draft → Submitted → UnderReview → Reviewed
+  ▲         │           │            │
+  │         │           │            │
+  └─────────┘           └────────────┘
+  (Employee edits)      (Manager actions)
+```
+
+**Status Definitions:**
+- **Draft:** Employee is working on assessment, not visible to manager
+- **Submitted:** Employee completed assessment, visible to manager
+- **UnderReview:** Manager opened assessment, started review
+- **Reviewed:** Manager completed review, visible to employee
+
+---
+
+## 5. Security & Access Control (RBAC)
+
+### 5.1 Role-Based Permissions
+
+#### System Administrator
+- CREATE/UPDATE/DELETE: Products, Skills, Roles, RoleSkills
+- CREATE/UPDATE: Users, UserRoles
+- ASSIGN: Roles to Users, Manager relationships
+- READ: All data (for administration purposes)
+
+#### Manager
+- READ: Direct reports only (Users WHERE ManagerId = CurrentUserId OR CoManagerId = CurrentUserId)
+- READ: Direct reports' assessments (via UserId relationship)
+- CREATE/UPDATE: ManagerReviews, ManagerReviewSkills (for direct reports only)
+- CANNOT: Access other employees' data
+- NOTE: Both primary manager and co-manager have equal review access
+
+#### Employee
+- READ: Own profile, assigned roles, own assessments
+- CREATE/UPDATE: Own assessments (status = Draft)
+- SUBMIT: Own assessments (status = Draft → Submitted)
+- READ: Manager feedback (after status = Reviewed)
+- CANNOT: Edit assessments after submission
+
+### 5.2 Data Access Boundaries
+
+**Manager Access Enforcement:**
+```csharp
+// CORRECT: Manager can only access direct reports (including co-manager relationship)
+var employees = await _context.Users
+    .Where(u => u.ManagerId == currentUserId || u.CoManagerId == currentUserId)
+    .ToListAsync();
+
+// CORRECT: Manager can only review direct reports' assessments
+var assessments = await _context.Assessments
+    .Include(a => a.User)
+    .Where(a => (a.User.ManagerId == currentUserId || a.User.CoManagerId == currentUserId) 
+        && a.Status == "Submitted")
+    .ToListAsync();
+
+// INCORRECT: Manager cannot access all users
+var allUsers = await _context.Users.ToListAsync(); // ❌ Violates access boundary
+```
+
+**Employee Access Enforcement:**
+```csharp
+// CORRECT: Employee accesses own data
+var myAssessments = await _context.Assessments
+    .Where(a => a.UserId == currentUserId)
+    .ToListAsync();
+
+// CORRECT: Employee only updates own draft assessments
+var assessment = await _context.Assessments
+    .FirstOrDefaultAsync(a => a.AssessmentId == id 
+        && a.UserId == currentUserId 
+        && a.Status == "Draft");
+
+// INCORRECT: Employee cannot access other users' assessments
+var assessment = await _context.Assessments
+    .FirstOrDefaultAsync(a => a.AssessmentId == id); // ❌ No userId check
+```
+
+---
+
+## 6. SOLID Principles Application
+
+### 6.1 Single Responsibility Principle (SRP)
+Each class has one reason to change.
+
+**Example:**
+```csharp
+// ✅ CORRECT: Each service has single responsibility
+public interface IAssessmentService {
+    Task<Assessment> CreateAssessment(int userId, int roleId);
+    Task<Assessment> SubmitAssessment(int assessmentId);
+}
+
+public interface IManagerReviewService {
+    Task<ManagerReview> CreateReview(int assessmentId, int managerId);
+    Task<ManagerReview> SubmitReview(int reviewId);
+}
+
+// ❌ INCORRECT: God service with mixed responsibilities
+public interface ISkillsService {
+    Task CreateAssessment(...);
+    Task CreateReview(...);
+    Task GenerateLearningPath(...); // Different responsibility
+    Task CalculateLeaderboard(...); // Different responsibility
+}
+```
+
+### 6.2 Open-Closed Principle (OCP)
+Open for extension, closed for modification.
+
+**Example:**
+```csharp
+// ✅ CORRECT: Strategy pattern for rating validation
+public interface IRatingValidator {
+    bool IsValid(int rating, Skill skill);
+}
+
+public class StandardRatingValidator : IRatingValidator {
+    public bool IsValid(int rating, Skill skill) {
+        return rating >= 1 && rating <= skill.RatingScaleMax;
+    }
+}
+
+// New validator can be added without modifying existing code
+public class ConfidenceAdjustedRatingValidator : IRatingValidator {
+    public bool IsValid(int rating, Skill skill) {
+        // Extension: Additional validation logic
+        return rating >= 1 && rating <= skill.RatingScaleMax && rating <= targetLevel;
+    }
+}
+```
+
+### 6.3 Liskov Substitution Principle (LSP)
+Derived classes must be substitutable for base classes.
+
+**Example:**
+```csharp
+// ✅ CORRECT: All IUser implementations behave consistently
+public interface IUser {
+    int UserId { get; }
+    bool CanAccessAssessment(Assessment assessment);
+}
+
+public class Employee : IUser {
+    public bool CanAccessAssessment(Assessment assessment) {
+        return assessment.UserId == this.UserId;
+    }
+}
+
+public class Manager : IUser {
+    public bool CanAccessAssessment(Assessment assessment) {
+        return assessment.User.ManagerId == this.UserId;
+    }
+}
+
+// Both can be used interchangeably in:
+public void DisplayAssessment(IUser user, Assessment assessment) {
+    if (user.CanAccessAssessment(assessment)) {
+        // Display logic
+    }
+}
+```
+
+### 6.4 Interface Segregation Principle (ISP)
+Clients should not depend on interfaces they don't use.
+
+**Example:**
+```csharp
+// ✅ CORRECT: Segregated interfaces
+public interface IAssessmentReader {
+    Task<Assessment> GetById(int id);
+    Task<List<Assessment>> GetByUserId(int userId);
+}
+
+public interface IAssessmentWriter {
+    Task<Assessment> Create(Assessment assessment);
+    Task Update(Assessment assessment);
+}
+
+// Employee service only needs reader
+public class EmployeeAssessmentService {
+    private readonly IAssessmentReader _reader;
+    public EmployeeAssessmentService(IAssessmentReader reader) {
+        _reader = reader;
+    }
+}
+
+// ❌ INCORRECT: Fat interface forcing unnecessary dependencies
+public interface IAssessmentRepository {
+    Task<Assessment> Get(int id);
+    Task Create(Assessment assessment);
+    Task Delete(int id); // Not all clients need this
+    Task BulkUpdate(List<Assessment> assessments); // Not all clients need this
+}
+```
+
+### 6.5 Dependency Inversion Principle (DIP)
+Depend on abstractions, not concretions.
+
+**Example:**
+```csharp
+// ✅ CORRECT: High-level module depends on abstraction
+public class AssessmentController : ControllerBase {
+    private readonly IAssessmentService _service; // Abstraction
+    
+    public AssessmentController(IAssessmentService service) {
+        _service = service; // Injected dependency
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> Create(CreateAssessmentDto dto) {
+        var assessment = await _service.CreateAssessment(dto.UserId, dto.RoleId);
+        return Ok(assessment);
+    }
+}
+
+// ❌ INCORRECT: Direct dependency on concrete class
+public class AssessmentController : ControllerBase {
+    private readonly AssessmentService _service; // Concrete class
+    
+    public AssessmentController() {
+        _service = new AssessmentService(); // Hard-coded instantiation
+    }
+}
+```
+
+---
+
+## 7. Clean Code Principles
+
+### 7.1 Meaningful Names
+```csharp
+// ✅ CORRECT: Clear, intention-revealing names
+public class ManagerReviewService {
+    public async Task<List<Assessment>> GetPendingAssessmentsForManager(int managerId) {
+        return await _context.Assessments
+            .Where(a => a.User.ManagerId == managerId && a.Status == AssessmentStatus.Submitted)
+            .ToListAsync();
+    }
+}
+
+// ❌ INCORRECT: Vague names
+public class Service {
+    public async Task<List<Assessment>> GetData(int id) {
+        return await _context.Assessments.Where(a => a.User.MgrId == id && a.Sts == 2).ToListAsync();
+    }
+}
+```
+
+### 7.2 Functions Do One Thing
+```csharp
+// ✅ CORRECT: Single responsibility functions
+public async Task<Assessment> CreateAssessment(int userId, int roleId) {
+    var assessment = new Assessment {
+        UserId = userId,
+        RoleId = roleId,
+        Status = AssessmentStatus.Draft,
+        CreatedDate = DateTime.UtcNow
+    };
+    
+    await _context.Assessments.AddAsync(assessment);
+    await _context.SaveChangesAsync();
+    
+    return assessment;
+}
+
+private async Task CreateAssessmentSkills(int assessmentId, int roleId) {
+    var roleSkills = await GetRoleSkills(roleId);
+    var assessmentSkills = roleSkills.Select(rs => new AssessmentSkill {
+        AssessmentId = assessmentId,
+        SkillId = rs.SkillId
+    });
+    
+    await _context.AssessmentSkills.AddRangeAsync(assessmentSkills);
+    await _context.SaveChangesAsync();
+}
+
+// ❌ INCORRECT: Function does too many things
+public async Task<Assessment> CreateAssessment(int userId, int roleId) {
+    // Creates assessment
+    var assessment = new Assessment { /* ... */ };
+    await _context.Assessments.AddAsync(assessment);
+    
+    // Loads role skills
+    var roleSkills = await _context.RoleSkills.Where(rs => rs.RoleId == roleId).ToListAsync();
+    
+    // Creates assessment skills
+    foreach (var rs in roleSkills) {
+        var skill = new AssessmentSkill { /* ... */ };
+        await _context.AssessmentSkills.AddAsync(skill);
+    }
+    
+    // Sends notification
+    await _notificationService.SendEmail(userId, "Assessment Created");
+    
+    await _context.SaveChangesAsync();
+    return assessment;
+}
+```
+
+### 7.3 Error Handling
+```csharp
+// ✅ CORRECT: Explicit error handling with meaningful exceptions
+public async Task<Assessment> SubmitAssessment(int assessmentId, int userId) {
+    var assessment = await _context.Assessments
+        .Include(a => a.User)
+        .FirstOrDefaultAsync(a => a.AssessmentId == assessmentId);
+    
+    if (assessment == null) {
+        throw new NotFoundException($"Assessment {assessmentId} not found");
+    }
+    
+    if (assessment.UserId != userId) {
+        throw new UnauthorizedException("Cannot submit assessment for another user");
+    }
+    
+    if (assessment.Status != AssessmentStatus.Draft) {
+        throw new InvalidOperationException($"Cannot submit assessment in {assessment.Status} status");
+    }
+    
+    assessment.Status = AssessmentStatus.Submitted;
+    assessment.SubmittedDate = DateTime.UtcNow;
+    
+    await _context.SaveChangesAsync();
+    await _notificationService.NotifyManager(assessment);
+    
+    return assessment;
+}
+
+// ❌ INCORRECT: Silent failures, generic exceptions
+public async Task<Assessment> SubmitAssessment(int assessmentId, int userId) {
+    try {
+        var assessment = await _context.Assessments.FirstOrDefaultAsync(a => a.AssessmentId == assessmentId);
+        assessment.Status = AssessmentStatus.Submitted; // NullReferenceException if null
+        await _context.SaveChangesAsync();
+        return assessment;
+    } catch (Exception ex) {
+        throw new Exception("Error"); // Lost context
+    }
+}
+```
+
+### 7.4 Don't Repeat Yourself (DRY)
+```csharp
+// ✅ CORRECT: Reusable validation method
+private void ValidateRating(int rating, Skill skill, string ratingType) {
+    if (rating < 1 || rating > skill.RatingScaleMax) {
+        throw new ValidationException(
+            $"{ratingType} must be between 1 and {skill.RatingScaleMax} for skill '{skill.Name}'"
+        );
+    }
+}
+
+public void ValidateSelfRating(int rating, Skill skill) {
+    ValidateRating(rating, skill, "Self-rating");
+}
+
+public void ValidateManagerRating(int rating, Skill skill) {
+    ValidateRating(rating, skill, "Manager rating");
+}
+
+// ❌ INCORRECT: Duplicated validation logic
+public void ValidateSelfRating(int rating, Skill skill) {
+    if (rating < 1 || rating > skill.RatingScaleMax) {
+        throw new ValidationException($"Self-rating must be between 1 and {skill.RatingScaleMax}");
+    }
+}
+
+public void ValidateManagerRating(int rating, Skill skill) {
+    if (rating < 1 || rating > skill.RatingScaleMax) {
+        throw new ValidationException($"Manager rating must be between 1 and {skill.RatingScaleMax}");
+    }
+}
+```
+
+---
+
+## 8. Anti-Hallucination Guidelines
+
+### 8.1 User Confirmation Required
+**Before implementing ANY feature, confirm:**
+1. Is this explicitly requested by the user?
+2. Is this implied by the core requirements?
+3. Have I asked clarifying questions?
+
+**Examples of Hallucinated Features (DO NOT ADD):**
+- ❌ AI-powered learning recommendations (not requested)
+- ❌ Gamification / badges / leaderboards (not requested)
+- ❌ Social features / endorsements (not requested)
+- ❌ Real-time collaboration / SignalR (not requested)
+- ❌ Mobile app (not requested)
+- ❌ Multi-language support (not requested)
+
+**Core Features (User Confirmed):**
+- ✅ Three personas: Admin, Manager, Employee
+- ✅ Skills and Roles management
+- ✅ Self-assessment workflow
+- ✅ Manager review workflow
+- ✅ Manager can only see direct reports
+- ✅ Employees can have multiple roles
+- ✅ Rating mechanism for skills
+
+### 8.2 Context-Based Decisions
+**Decision Framework:**
+1. **Refer to requirements:** Check user's explicit requirements
+2. **Ask clarifying questions:** Don't assume features
+3. **Document assumptions:** If assuming, mark as "TBD - User Confirmation Required"
+4. **Simplicity first:** Choose simplest solution that meets requirements
+
+**Example Decision Process:**
+```
+❓ Question: Should we add email notifications?
+❌ Hallucinated Answer: "Yes, let's add email, SMS, and push notifications"
+✅ Correct Answer: "Email notifications weren't mentioned. Should I add them for:
+   - Employee: When assessment is reviewed?
+   - Manager: When assessment is submitted?
+   Please confirm if notifications are needed."
+```
+
+### 8.3 No Premature Optimization
+```csharp
+// ✅ CORRECT: Simple, working solution first
+public async Task<List<Assessment>> GetAssessmentsByUserId(int userId) {
+    return await _context.Assessments
+        .Where(a => a.UserId == userId)
+        .ToListAsync();
+}
+
+// ❌ INCORRECT: Premature optimization without requirement
+public async Task<List<Assessment>> GetAssessmentsByUserId(int userId, bool useCache = true) {
+    if (use Cache) {
+        var cacheKey = $"assessments_{userId}";
+        if (_cache.TryGetValue(cacheKey, out List<Assessment> cached)) {
+            return cached;
+        }
+    }
+    
+    var assessments = await _context.Assessments
+        .Where(a => a.UserId == userId)
+        .AsNoTracking() // Premature optimization
+        .ToListAsync();
+    
+    if (useCache) {
+        _cache.Set($"assessments_{userId}", assessments, TimeSpan.FromMinutes(5));
+    }
+    
+    return assessments;
+}
+```
+
+---
+
+## 9. Key Design Decisions (To Be Confirmed)
+
+### 9.1 Assessment Workflow
+**Status:** ✅ Confirmed by User Requirements
+
+**Decision:** Four-stage workflow (Draft → Submitted → UnderReview → Reviewed)
+
+**Rationale:**
+- Employee controls "Draft → Submitted" transition
+- Manager controls "Submitted → UnderReview → Reviewed" transitions
+- Clear separation of concerns
+
+**Alternatives Considered:**
+- Two-stage (Draft → Reviewed): Too simplistic, no "in-progress" state
+- Five-stage (add "Approved"): Over-engineered for MVP
+
+### 9.2 Multiple Roles per Employee
+**Status:** ✅ Confirmed by User Requirements
+
+**Decision:** Employees can have multiple active roles via UserRoles junction table
+
+**Rationale:**
+- Real-world scenario: Senior Developer + Team Lead
+- Each role requires separate assessment
+- No artificial limitation
+
+**Implementation:**
+```sql
+UserRoles (UserId, RoleId, AssignedDate, IsActive)
+```
+
+### 9.3 Manager Access Control
+**Status:** ✅ Confirmed by User Requirements
+
+**Decision:** Hard boundary via ManagerId foreign key
+
+**Constraint:** Manager can ONLY access employees where `employee.ManagerId == manager.UserId`
+
+**Rationale:**
+- Privacy requirement
+- Simple to implement and validate
+- Clear business rule
+
+**Enforcement:**
+- Database level: No cross-manager queries
+- API level: Verify managerId in every request
+- UI level: Filter employee lists by managerId
+
+### 9.4 Rating Scale Flexibility
+**Status:** ✅ CONFIRMED by User (February 11, 2026)
+
+**Decision:** Customizable RatingScaleMax per skill that can be updated periodically
+
+**Rationale:**
+- Different skills may need different scales
+- Technical skills: 1-5 (Beginner → Expert)
+- Certification-based: 1-3 (Not Certified → Certified)
+- Leadership skills: 1-10 (detailed assessment)
+- Levels change periodically - must be configurable without code changes
+
+**Implementation:**
+- RatingScaleMax stored per skill in Skills table
+- Admin can update scale at any time
+- Frontend dynamically renders rating buttons (1 to RatingScaleMax)
+- Validation: rating must be between 1 and current RatingScaleMax
+
+**Trade-off:** Complexity in UI (dynamic rating buttons) vs Flexibility (skill-specific scales that evolve)
+
+### 9.5 Target Proficiency Levels
+**Status:** ✅ CONFIRMED by User (February 11, 2026)
+
+**Decision:** NO target proficiency levels
+
+**Rationale:**
+- Assessments capture current capability only
+- No predefined "expected" levels for roles
+- Simpler model: focus on what employee knows, not gap to arbitrary target
+- Manager review provides qualitative feedback without numeric comparison
+
+**Implementation:**
+- RoleSkills table does NOT have TargetLevel column
+- No gap calculation in UI
+- Assessment focuses on self-rating and manager rating
+- Development areas identified through manager comments, not numeric gaps
+
+**Consequence:** Removed complexity from admin workflow (no target level assignment) and assessment UI (no gap indicators)
+
+---
+
+## 10. Questions for User Confirmation
+
+### 10.1 Critical Decisions Needed
+
+**✅ ANSWERED (February 11, 2026):**
+1. **Rating Scale:** Customizable per skill, can be updated periodically ✅
+2. **Target Levels:** NOT needed - no target proficiency levels ✅
+3. **Manager Assignment:** Single primary manager + optional co-manager ✅
+4. **Authentication:** Will be implemented later (deferred) ✅
+
+**⏳ PENDING USER CONFIRMATION:**
+1. **Notifications:** Should we implement notifications? (Email, in-app, none)
+2. **Assessment Editing:** Can employees edit submitted assessments, or locked after submission?
+3. **Historical Tracking:** Should we keep assessment history, or only latest?
+4. **Product Hierarchy:** Are products hierarchical (departments → teams), or flat?
+5. **Audit Logs:** Track all changes for compliance?
+6. **Comments Threading:** Can manager and employee have conversation thread on assessments?
+
+### 10.2 Nice-to-Have Features (Confirm Priority)
+1. **Dashboard:** What should employee/manager dashboards show?
+2. **Reporting:** What reports are needed? (skill gaps, team summary, trends)
+3. **Export:** Export assessments to PDF/Excel?
+4. **Bulk Operations:** Import users/skills from CSV?
+5. **Audit Logs:** Track all changes for compliance?
+6. **Comments:** Can manager and employee have conversation thread on assessments?
+
+---
+
+## 11. Next Steps (Development Roadmap)
+
+### Phase 1: Core Domain (Backend - Week 1-2)
+- [ ] Set up project structure (ASP.NET Core 8.0, Clean Architecture)
+- [ ] Define entities (Product, Skill, Role, RoleSkills, User, UserRoles)
+- [ ] Define entities (Assessment, AssessmentSkills, ManagerReview, ManagerReviewSkills)
+- [ ] Implement DbContext and migrations (Entity Framework Core)
+- [ ] Create repository interfaces (IProductRepository, ISkillRepository, etc.)
+- [ ] Implement repositories (GenericRepository pattern)
+- [ ] Write unit tests for domain logic
+
+### Phase 2: Business Logic (Backend - Week 3-4)
+- [ ] Implement Admin services (ProductService, SkillService, RoleService)
+- [ ] Implement Assessment services (AssessmentService, validation, status workflow)
+- [ ] Implement Manager services (ManagerReviewService, access control)
+- [ ] Implement authentication/authorization middleware
+- [ ] Write integration tests for services
+- [ ] Implement API controllers (follow REST conventions)
+
+### Phase 3: API Layer (Backend - Week 5)
+- [ ] Define DTOs (CreateAssessmentDto, UpdateSkillRatingDto, etc.)
+- [ ] Implement AutoMapper profiles (Entity ↔ DTO)
+- [ ] Create API endpoints (Admin, Employee, Manager controllers)
+- [ ] Add input validation (Data Annotations, FluentValidation)
+- [ ] Implement error handling middleware
+- [ ] Write API integration tests (Postman/Swagger)
+- [ ] Add API documentation (Swagger/OpenAPI)
+
+### Phase 4: Frontend Foundation (Frontend - Week 6-7)
+- [ ] Set up React project (Vite/Create React App with TypeScript)
+- [ ] Configure routing (React Router)
+- [ ] Choose and configure UI library (Material-UI, Tailwind, or Custom)
+- [ ] Implement authentication flow (login, token management)
+- [ ] Create layout components (Header, Sidebar, Footer)
+- [ ] Set up state management (Redux Toolkit/Context API)
+- [ ] Configure API client (Axios/Fetch with interceptors)
+
+### Phase 5: Core Features (Frontend - Week 8-10)
+**Admin Features:**
+- [ ] Product management (list, create, edit, delete)
+- [ ] Skill management (list, create, edit, delete)
+- [ ] Role management (list, create, edit, delete)
+- [ ] Assign skills to roles (multi-select with target levels)
+- [ ] User management (list, assign roles, assign manager)
+
+**Employee Features:**
+- [ ] Dashboard (show assigned roles, assessment status)
+- [ ] Start assessment (select role, load skills)
+- [ ] Rate skills (dynamic rating buttons based on RatingScaleMax)
+- [ ] Add comments per skill
+- [ ] Save draft / Submit assessment
+- [ ] View assessment history
+- [ ] View manager feedback
+
+**Manager Features:**
+- [ ] Dashboard (show direct reports, pending reviews)
+- [ ] View employee assessment (side-by-side: self-rating, target, gap)
+- [ ] Rate skills (manager rating)
+- [ ] Add comments per skill
+- [ ] Add overall assessment comments
+- [ ] Submit review
+
+### Phase 6: Testing & Polish (Week 11-12)
+- [ ] End-to-end testing (Playwright/Cypress)
+- [ ] Accessibility audit (WCAG 2.1 AA compliance)
+- [ ] Performance testing (load testing, database optimization)
+- [ ] Security audit (OWASP top 10, access control verification)
+- [ ] User acceptance testing (UAT with stakeholders)
+- [ ] Documentation (user manuals, admin guide, developer guide)
+- [ ] Deployment to staging environment
+- [ ] Production deployment
+
+### Phase 7: Post-Launch (Week 13+)
+- [ ] Monitor production metrics (errors, performance, usage)
+- [ ] Gather user feedback
+- [ ] Bug fixes and maintenance
+- [ ] Plan Phase 2 features (based on user feedback)
+
+---
+
+## 12. Development Standards
+
+### 12.1 Code Review Checklist
+Before marking any code as complete, verify:
+- [ ] Follows SOLID principles
+- [ ] Functions have single responsibility
+- [ ] Meaningful variable/function names
+- [ ] No code duplication (DRY)
+- [ ] Error handling with specific exceptions
+- [ ] Input validation
+- [ ] Access control checks (managerId, userId)
+- [ ] Unit tests written and passing
+- [ ] No hardcoded values (use configuration)
+- [ ] Comments for complex logic only (code should be self-documenting)
+
+### 12.2 Git Commit Standards
+```
+Format: <type>: <short description>
+
+Types:
+- feat: New feature
+- fix: Bug fix
+- refactor: Code restructure (no behavior change)
+- test: Add/update tests
+- docs: Documentation only
+- chore: Build/config changes
+
+Examples:
+- feat: Add assessment submission endpoint
+- fix: Correct manager access control in review API
+- refactor: Extract rating validation to separate method
+- test: Add unit tests for AssessmentService
+- docs: Update API documentation for manager endpoints
+```
+
+### 12.3 Branch Strategy
+```
+main (production)
+  └─ develop (integration)
+       ├─ feature/assessment-workflow
+       ├─ feature/manager-review
+       ├─ bugfix/rating-validation
+       └─ hotfix/access-control-issue
+```
+
+### 12.4 Documentation Requirements
+**Code Documentation:**
+- XML comments for public APIs
+- README.md per project (backend, frontend)
+- Architecture decision records (ADRs) for major decisions
+
+**API Documentation:**
+- Swagger/OpenAPI for all endpoints
+- Request/response examples
+- Error codes and meanings
+
+**User Documentation:**
+- Admin guide (how to set up skills, roles, users)
+- Employee guide (how to complete assessments)
+- Manager guide (how to review assessments)
+
+---
+
+## 13. Context Preservation
+
+### 13.1 Agent Handoff Protocol
+When a new agent/session starts:
+1. **Read this file first:** /prj_skills/agents.md
+2. **Check user requirements:** Sections 1, 3, 9, 10
+3. **Review current phase:** Section 11 (next steps)
+4. **Verify no hallucination:** Section 8 (anti-hallucination guidelines)
+5. **Load sub-context if needed:** Section 2 (use decision tree to determine which context)
+6. **Ask clarifying questions:** Before implementing new features
+
+### 13.2 Decision Log Template
+When making any architectural/design decision:
+```markdown
+### Decision: [Brief title]
+**Date:** [Date]
+**Status:** Proposed / Accepted / Rejected
+**Context:** [Why is this decision needed?]
+**Decision:** [What did we decide?]
+**Rationale:** [Why this option?]
+**Alternatives Considered:**
+- Option 1: [Pro/con]
+- Option 2: [Pro/con]
+**Consequences:**
+- Positive: [Benefits]
+- Negative: [Trade-offs]
+- Risks: [Potential issues]
+**User Confirmation:** Yes / No / Pending
+```
+
+### 13.3 Active Questions Log
+**Questions awaiting user response:**
+1. [Question 1]
+2. [Question 2]
+
+**Answered questions (moved here after confirmation):**
+1. [Q: Question] [A: User's answer] [Date]
+
+---
+
+## 14. Contact & References
+
+### 14.1 Project Contacts
+- **Project Owner:** [TBD]
+- **Technical Lead:** [TBD]
+- **Stakeholders:** [TBD]
+
+### 14.2 Reference Documents
+
+**Core Context (Always Available):**
+- **This file:** /prj_skills/agents.md (base context, decisions, requirements)
+
+**Sub-Context Files (Load as Needed):**
+- **Database:** /prj_skills/docs/context/database-context.md
+- **Backend:** /prj_skills/docs/context/backend-context.md
+- **Frontend:** /prj_skills/docs/context/frontend-context.md
+
+**Legacy/Reference Documents:**
+- **Architecture:** /prj_skills/docs/architecture/
+- **Requirements/PRD:** /prj_skills/docs/prd/
+- **Wireframes:** /prj_skills/assets/wireframes/
+- **Summaries:** /prj_skills/docs/summaries/
+
+### 14.3 External Resources
+- **Clean Architecture:** https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+- **SOLID Principles:** https://en.wikipedia.org/wiki/SOLID
+- **ASP.NET Core Best Practices:** https://docs.microsoft.com/en-us/aspnet/core/fundamentals/best-practices
+- **React Best Practices:** https://react.dev/learn/thinking-in-react
+
+---
+
+**End of Agent Context Document**
+
+*This document will be updated as the project evolves. All agents must read this file before starting any development work.*
+
+*Last Review Date: February 11, 2026*
+*Next Review Due: [After Phase 1 completion]*
 
 **Key Sections:**
 - Executive summary with 8-week V1 pilot scope
