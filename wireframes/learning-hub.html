@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Hub - Skills Central</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero-card {
+            background: linear-gradient(135deg, var(--sc-ai-highlight) 0%, var(--sc-secondary) 100%);
+            color: white;
+            padding: var(--sc-space-6);
+            border-radius: 16px;
+            margin-bottom: var(--sc-space-6);
+            box-shadow: var(--sc-shadow-lg);
+        }
+
+        .course-card {
+            background: var(--sc-surface);
+            border: 2px solid var(--sc-border);
+            border-radius: 12px;
+            padding: var(--sc-space-5);
+            margin-bottom: var(--sc-space-4);
+            transition: all 0.2s;
+        }
+
+        .course-card.completed {
+            border-color: var(--sc-success);
+            background: rgba(46, 125, 50, 0.02);
+        }
+
+        .course-card.in-progress {
+            border-color: var(--sc-primary);
+            background: rgba(25, 118, 210, 0.02);
+        }
+
+        .course-card.not-started {
+            border-color: var(--sc-border);
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: var(--sc-space-4);
+        }
+
+        .course-meta {
+            display: flex;
+            gap: var(--sc-space-3);
+            flex-wrap: wrap;
+            margin-bottom: var(--sc-space-3);
+        }
+
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--sc-space-4);
+            margin-top: var(--sc-space-4);
+        }
+
+        .recommendation-card {
+            background: var(--sc-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--sc-shadow-md);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--sc-shadow-lg);
+        }
+
+        .recommendation-image {
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .recommendation-content {
+            padding: var(--sc-space-4);
+        }
+
+        .certificate-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .time-estimate {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--sc-text-muted);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">⚡ Skills Central</div>
+        <div class="header-actions">
+            <button class="btn btn-outline btn-small" onclick="window.location.href='index.html'">← Back to Gallery</button>
+            <button class="btn btn-small">🔔 2</button>
+            <button class="btn btn-small" onclick="toggleDarkMode()">🌙</button>
+            <button class="btn btn-primary btn-small">👤 John Doe</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">🏠 Dashboard</a></li>
+                <li class="nav-item"><a href="assessment.html" class="nav-link">📝 Assessment</a></li>
+                <li class="nav-item"><a href="learning-hub.html" class="nav-link active">📚 Learning</a></li>
+                <li class="nav-item"><a href="social-hub.html" class="nav-link">👥 Social</a></li>
+                <li class="nav-item"><a href="gamification.html" class="nav-link">🏆 Achievements</a></li>
+            </ul>
+
+            <div style="margin-top: var(--sc-space-6); padding-top: var(--sc-space-4); border-top: 1px solid var(--sc-border);">
+                <h4 style="margin-bottom: var(--sc-space-3); font-size: 0.875rem;">YOUR PROGRESS</h4>
+                <div style="padding: var(--sc-space-3); background: var(--sc-bg); border-radius: 8px; margin-bottom: var(--sc-space-3);">
+                    <div class="text-muted" style="font-size: 0.875rem;">Courses Completed</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--sc-success);">2/5</div>
+                </div>
+                <div style="padding: var(--sc-space-3); background: var(--sc-bg); border-radius: 8px;">
+                    <div class="text-muted" style="font-size: 0.875rem;">Time Invested</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--sc-primary);">7 hrs</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h1 style="margin-bottom: var(--sc-space-6);">My Learning</h1>
+
+            <!-- AI Hero Card -->
+            <div class="hero-card">
+                <div style="display: flex; align-items: center; gap: var(--sc-space-3); margin-bottom: var(--sc-space-4);">
+                    <span style="font-size: 3rem;">🤖</span>
+                    <div>
+                        <h2 style="margin-bottom: 8px;">Your Personalized Learning Path</h2>
+                        <p style="opacity: 0.95;">Based on your H1 2026 assessment gaps</p>
+                    </div>
+                </div>
+                <div style="display: flex; gap: var(--sc-space-6); margin-bottom: var(--sc-space-4);">
+                    <div>
+                        <div style="opacity: 0.9; margin-bottom: 4px;">Path Name:</div>
+                        <div style="font-size: 1.25rem; font-weight: 600;">"Full-Stack Mastery"</div>
+                    </div>
+                    <div>
+                        <div style="opacity: 0.9; margin-bottom: 4px;">Progress:</div>
+                        <div style="font-size: 1.25rem; font-weight: 600;">60% (3/5 courses)</div>
+                    </div>
+                    <div>
+                        <div style="opacity: 0.9; margin-bottom: 4px;">Time Remaining:</div>
+                        <div style="font-size: 1.25rem; font-weight: 600;">5 hours</div>
+                    </div>
+                </div>
+                <button class="btn" style="background: white; color: var(--sc-secondary); font-weight: 600;">Continue Path →</button>
+            </div>
+
+            <!-- Active Learning Path -->
+            <div class="card mb-6">
+                <div class="card-header">
+                    <h3 class="card-title">Active Learning Path</h3>
+                    <p class="card-subtitle">Your curated course sequence</p>
+                </div>
+
+                <!-- Course 1: Completed -->
+                <div class="course-card completed">
+                    <div class="course-header">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: var(--sc-space-3); margin-bottom: 8px;">
+                                <span style="font-size: 2rem;">✅</span>
+                                <h4>React Hooks Fundamentals</h4>
+                            </div>
+                            <div class="course-meta">
+                                <span class="badge badge-success">Completed</span>
+                                <span class="badge badge-info">LinkedIn Learning</span>
+                                <span class="time-estimate">⏱ 3 hours</span>
+                            </div>
+                        </div>
+                        <span class="certificate-badge">
+                            🎓 Certificate
+                        </span>
+                    </div>
+                    <p class="text-muted" style="margin-bottom: var(--sc-space-3);">Master React Hooks including useState, useEffect, useContext, and custom hooks.</p>
+                    <div style="display: flex; gap: var(--sc-space-3); align-items: center;">
+                        <div style="flex: 1;">
+                            <div class="progress-bar">
+                                <div class="progress-fill success" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <span style="font-weight: 600; color: var(--sc-success);">100%</span>
+                    </div>
+                    <div style="margin-top: var(--sc-space-3); padding-top: var(--sc-space-3); border-top: 1px solid var(--sc-border);">
+                        <div class="flex-between">
+                            <span class="text-muted">Completed: Feb 9, 2026</span>
+                            <div style="display: flex; gap: var(--sc-space-2);">
+                                <span>Your Rating: ⭐⭐⭐⭐⭐</span>
+                                <button class="btn btn-outline btn-small">View Certificate ↗</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2: In Progress -->
+                <div class="course-card in-progress">
+                    <div class="course-header">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: var(--sc-space-3); margin-bottom: 8px;">
+                                <span style="font-size: 2rem;">▶️</span>
+                                <h4>React Performance Optimization</h4>
+                            </div>
+                            <div class="course-meta">
+                                <span class="badge badge-info">In Progress</span>
+                                <span class="badge badge-info">Pluralsight</span>
+                                <span class="time-estimate">⏱ 4 hours</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="margin-bottom: var(--sc-space-3);">Learn advanced techniques for optimizing React applications including memoization, code splitting, and lazy loading.</p>
+                    <div style="display: flex; gap: var(--sc-space-3); align-items: center; margin-bottom: var(--sc-space-3);">
+                        <div style="flex: 1;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <span style="font-weight: 600; color: var(--sc-primary);">75%</span>
+                    </div>
+                    <div style="display: flex; gap: var(--sc-space-3); align-items: center; padding: var(--sc-space-3); background: rgba(25, 118, 210, 0.05); border-radius: 6px;">
+                        <span class="text-muted">Time Spent: 3h 10m</span>
+                        <span class="text-muted">•</span>
+                        <span style="color: var(--sc-primary); font-weight: 600;">⏱ 50 minutes left</span>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: var(--sc-space-4); width: 100%;">Continue Course →</button>
+                </div>
+
+                <!-- Course 3: Not Started -->
+                <div class="course-card not-started">
+                    <div class="course-header">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: var(--sc-space-3); margin-bottom: 8px;">
+                                <span style="font-size: 2rem;">⭕</span>
+                                <h4>Advanced TypeScript Patterns</h4>
+                            </div>
+                            <div class="course-meta">
+                                <span class="badge">Not Started</span>
+                                <span class="badge badge-info">Udemy</span>
+                                <span class="time-estimate">⏱ 5 hours</span>
+                                <span class="badge badge-warning">Intermediate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="margin-bottom: var(--sc-space-3);">Deep dive into TypeScript generics, utility types, conditional types, and advanced type inference.</p>
+                    <div style="display: flex; gap: var(--sc-space-3); align-items: center; margin-bottom: var(--sc-space-3);">
+                        <span class="text-muted">Average Rating:</span>
+                        <span style="font-weight: 600;">⭐⭐⭐⭐⭐ 4.8/5</span>
+                        <span class="text-muted">(2,341 reviews)</span>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%;">Start Course →</button>
+                </div>
+
+                <div style="display: flex; gap: var(--sc-space-3); margin-top: var(--sc-space-5);">
+                    <button class="btn btn-outline">+ Add Custom Course</button>
+                    <button class="btn btn-secondary">🤖 Generate New Path</button>
+                </div>
+            </div>
+
+            <!-- Recommended Courses -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">🤖 Recommended Courses</h3>
+                    <p class="card-subtitle">Based on your React skills and peer trends</p>
+                </div>
+
+                <div class="recommendation-grid">
+                    <div class="recommendation-card">
+                        <div class="recommendation-image">
+                            <span>📘</span>
+                        </div>
+                        <div class="recommendation-content">
+                            <h4 style="margin-bottom: 8px;">Next.js Fundamentals</h4>
+                            <p class="text-muted" style="font-size: 0.875rem; margin-bottom: var(--sc-space-3);">Build production-ready React apps with Next.js</p>
+                            <div style="margin-bottom: var(--sc-space-3);">
+                                <span class="badge badge-info">6 hours</span>
+                                <span class="badge badge-info">Vercel</span>
+                            </div>
+                            <div style="margin-bottom: var(--sc-space-3);">
+                                <span style="font-weight: 600;">⭐⭐⭐⭐☆ 4.7</span>
+                            </div>
+                            <button class="btn btn-outline btn-small" style="width: 100%;">Add +</button>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <div class="recommendation-image" style="background: linear-gradient(135deg, #E91E63, #9C27B0);">
+                            <span>📗</span>
+                        </div>
+                        <div class="recommendation-content">
+                            <h4 style="margin-bottom: 8px;">GraphQL with React</h4>
+                            <p class="text-muted" style="font-size: 0.875rem; margin-bottom: var(--sc-space-3);">Build efficient APIs with GraphQL and Apollo</p>
+                            <div style="margin-bottom: var(--sc-space-3);">
+                                <span class="badge badge-info">4 hours</span>
+                                <span class="badge badge-info">Apollo</span>
+                            </div>
+                            <div style="margin-bottom: var(--sc-space-3);">
+                                <span style="font-weight: 600;">⭐⭐⭐⭐⭐ 4.9</span>
+                            </div>
+                            <button class="btn btn-outline btn-small" style="width: 100%;">Add +</button>
+                        </div>
+                    </div>
+
+                    <div class="recommendation-card">
+                        <div class="recommendation-image" style="background: linear-gradient(135deg, #4CAF50, #8BC34A);">
+                            <span>📕</span>
+                        </div>
+                        <div class="recommendation-content">
+                            <h4 style="margin-bottom: 8px;">Node.js & Express</h4>
+                            <p class="text-muted" style="font-size: 0.875rem; margin-bottom: var(--sc-space-3);">Build RESTful APIs with Node.js and Express</p>
+                            <div style="margin-bottom: var(--sc-space-3);">
+                                <span class="badge badge-info">8 hours</span>
+                                <span class="badge badge-info">Udemy</span>
+                            </div>
+                            <div style="margin-bottom: var(--sc-space-3);">
+                                <span style="font-weight: 600;">⭐⭐⭐⭐☆ 4.6</span>
+                            </div>
+                            <button class="btn btn-outline btn-small" style="width: 100%;">Add +</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Simulate course progress update
+        setInterval(() => {
+            const progressFill = document.querySelector('.course-card.in-progress .progress-fill');
+            const progressText = document.querySelector('.course-card.in-progress .progress-fill').parentElement.nextElementSibling;
+            let currentProgress = parseInt(progressFill.style.width);
+            if (currentProgress < 76) {
+                progressFill.style.width = (currentProgress + 1) + '%';
+                progressText.textContent = (currentProgress + 1) + '%';
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

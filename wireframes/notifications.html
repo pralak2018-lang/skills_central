@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Skills Central</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .notifications-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .notification-item {
+            background: var(--sc-surface);
+            border: 1px solid var(--sc-border);
+            border-radius: 12px;
+            padding: var(--sc-space-4);
+            margin-bottom: var(--sc-space-3);
+            display: flex;
+            gap: var(--sc-space-3);
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .notification-item.unread {
+            background: rgba(25, 118, 210, 0.05);
+            border-left: 4px solid var(--sc-primary);
+        }
+
+        .notification-item:hover {
+            box-shadow: var(--sc-shadow-md);
+        }
+
+        .notification-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .notification-icon.endorsement {
+            background: rgba(156, 39, 176, 0.2);
+        }
+
+        .notification-icon.achievement {
+            background: rgba(255, 152, 0, 0.2);
+        }
+
+        .notification-icon.comment {
+            background: rgba(33, 150, 243, 0.2);
+        }
+
+        .notification-icon.mentoring {
+            background: rgba(76, 175, 80, 0.2);
+        }
+
+        .notification-icon.course {
+            background: rgba(25, 118, 210, 0.2);
+        }
+
+        .notification-icon.reminder {
+            background: rgba(244, 67, 54, 0.2);
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 8px;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .notification-message {
+            color: var(--sc-muted);
+            font-size: 0.875rem;
+            margin-bottom: var(--sc-space-2);
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: var(--sc-space-2);
+            margin-top: var(--sc-space-2);
+        }
+
+        .unread-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--sc-primary);
+            border-radius: 50%;
+            position: absolute;
+            top: var(--sc-space-4);
+            right: var(--sc-space-4);
+        }
+
+        .filters-bar {
+            display: flex;
+            gap: var(--sc-space-2);
+            margin-bottom: var(--sc-space-5);
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 8px 16px;
+            border: 1px solid var(--sc-border);
+            background: var(--sc-surface);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--sc-primary);
+        }
+
+        .filter-chip.active {
+            background: var(--sc-primary);
+            color: white;
+            border-color: var(--sc-primary);
+        }
+
+        .notification-settings-card {
+            background: var(--sc-surface);
+            border: 1px solid var(--sc-border);
+            border-radius: 12px;
+            padding: var(--sc-space-5);
+            margin-bottom: var(--sc-space-5);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--sc-space-3) 0;
+            border-bottom: 1px solid var(--sc-border);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 26px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--sc-primary);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">⚡ Skills Central</div>
+        <div class="header-actions">
+            <button class="btn btn-outline btn-small" onclick="window.location.href='index.html'">← Back to Gallery</button>
+            <button class="btn btn-small" onclick="toggleDarkMode()">🌙</button>
+            <button class="btn btn-primary btn-small">👤 John Doe</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">🏠 Dashboard</a></li>
+                <li class="nav-item"><a href="assessment.html" class="nav-link">📝 Assessment</a></li>
+                <li class="nav-item"><a href="learning-hub.html" class="nav-link">📚 Learning</a></li>
+                <li class="nav-item"><a href="social-hub.html" class="nav-link">👥 Social</a></li>
+                <li class="nav-item"><a href="gamification.html" class="nav-link">🏆 Achievements</a></li>
+                <li class="nav-item"><a href="notifications.html" class="nav-link active">🔔 Notifications</a></li>
+            </ul>
+
+            <div style="margin-top: var(--sc-space-6); padding-top: var(--sc-space-4); border-top: 1px solid var(--sc-border);">
+                <h4 style="margin-bottom: var(--sc-space-3); font-size: 0.875rem;">SUMMARY</h4>
+                <div style="padding: var(--sc-space-3); background: var(--sc-bg); border-radius: 8px; margin-bottom: var(--sc-space-2);">
+                    <div class="text-muted" style="font-size: 0.875rem;">Unread</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--sc-primary);">3</div>
+                </div>
+                <div style="padding: var(--sc-space-3); background: var(--sc-bg); border-radius: 8px;">
+                    <div class="text-muted" style="font-size: 0.875rem;">Today</div>
+                    <div style="font-size: 1.5rem; font-weight: bold;">5</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="notifications-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sc-space-6);">
+                    <div>
+                        <h1 style="margin-bottom: 4px;">Notifications</h1>
+                        <p class="text-muted">Stay updated with your skills journey</p>
+                    </div>
+                    <button class="btn btn-outline" onclick="markAllRead()">Mark All Read</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <button class="filter-chip active" onclick="filterNotifications('all')">All (8)</button>
+                    <button class="filter-chip" onclick="filterNotifications('unread')">Unread (3)</button>
+                    <button class="filter-chip" onclick="filterNotifications('endorsement')">💜 Endorsements</button>
+                    <button class="filter-chip" onclick="filterNotifications('achievement')">🏆 Achievements</button>
+                    <button class="filter-chip" onclick="filterNotifications('comment')">💬 Comments</button>
+                    <button class="filter-chip" onclick="filterNotifications('mentoring')">🤝 Mentoring</button>
+                </div>
+
+                <!-- Notifications List -->
+                <div id="notificationsList">
+                    <!-- Unread Notifications -->
+                    <div class="notification-item unread" data-type="endorsement">
+                        <div class="notification-icon endorsement">💜</div>
+                        <div class="notification-content">
+                            <div class="notification-header">
+                                <div>
+                                    <div class="notification-title">New Endorsement Received</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">2 minutes ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-message">
+                                <strong>Alice Smith</strong> endorsed you for <span style="color: var(--sc-primary); font-weight: 600;">React</span>
+                                <div style="padding: var(--sc-space-2); background: var(--sc-bg); border-radius: 6px; margin-top: 8px; font-style: italic;">
+                                    "John is an exceptional React developer with deep knowledge of hooks and performance optimization."
+                                </div>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="btn btn-primary btn-small">Say Thanks</button>
+                                <button class="btn btn-outline btn-small">Endorse Back</button>
+                                <button class="btn btn-small" onclick="dismissNotification(this)">Dismiss</button>
+                            </div>
+                        </div>
+                        <span class="unread-dot"></span>
+                    </div>
+
+                    <div class="notification-item unread" data-type="achievement">
+                        <div class="notification-icon achievement">🏆</div>
+                        <div class="notification-content">
+                            <div class="notification-header">
+                                <div>
+                                    <div class="notification-title">Achievement Unlocked!</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">15 minutes ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-message">
+                                You earned the <span style="color: var(--sc-secondary); font-weight: 600;">Early Bird (RARE)</span> badge!
+                                <div style="margin-top: 8px;">
+                                    <span style="font-size: 2rem;">🏆</span>
+                                    <div style="display: inline-block; vertical-align: middle; margin-left: 8px;">
+                                        <strong>+50 points</strong> • Now ranked <strong>#2/50</strong>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="btn btn-primary btn-small">Share Achievement</button>
+                                <button class="btn btn-small" onclick="dismissNotification(this)">Dismiss</button>
+                            </div>
+                        </div>
+                        <span class="unread-dot"></span>
+                    </div>
+
+                    <div class="notification-item unread" data-type="comment">
+                        <div class="notification-icon comment">💬</div>
+                        <div class="notification-content">
+                            <div class="notification-header">
+                                <div>
+                                    <div class="notification-title">New Comment on Your Assessment</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">1 hour ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-message">
+                                <strong>Alice Smith (Manager)</strong> commented on your <strong>React</strong> skill
+                                <div style="padding: var(--sc-space-2); background: var(--sc-bg); border-radius: 6px; margin-top: 8px;">
+                                    "Great self-awareness! Your assessment aligns well with what I've observed. Keep up the excellent work on the new features."
+                                </div>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="btn btn-primary btn-small">Reply</button>
+                                <button class="btn btn-outline btn-small">View Assessment</button>
+                                <button class="btn btn-small" onclick="dismissNotification(this)">Dismiss</button>
+                            </div>
+                        </div>
+                        <span class="unread-dot"></span>
+                    </div>
+
+                    <!-- Read Notifications -->
+                    <div class="notification-item" data-type="mentoring">
+                        <div class="notification-icon mentoring">🤝</div>
+                        <div class="notification-content">
+                            <div class="notification-header">
+                                <div>
+                                    <div class="notification-title">Mentoring Session Scheduled</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">3 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-message">
+                                Your next mentoring session with <strong>Alice Smith</strong> is scheduled for <strong>Feb 15 at 2:00 PM</strong>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge badge-info">React</span>
+                                    <span style="margin-left: 8px;">📍 Conference Room A</span>
+                                </div>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="btn btn-outline btn-small">Add to Calendar</button>
+                                <button class="btn btn-small">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="notification-item" data-type="course">
+                        <div class="notification-icon course">📚</div>
+                        <div class="notification-content">
+                            <div class="notification-header">
+                                <div>
+                                    <div class="notification-title">Course Completed</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">Yesterday</div>
+                                </div>
+                            </div>
+                            <div class="notification-message">
+                                Congratulations! You completed <strong>React Hooks Fundamentals</strong>
+                                <div style="margin-top: 8px;">
+                                    🎓 Your certificate is ready • <a href="#" style="color: var(--sc-primary);">View Certificate</a>
+                                </div>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="btn btn-primary btn-small">Download Certificate</button>
+                                <button class="btn btn-outline btn-small">Share on LinkedIn</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="notification-item" data-type="reminder">
+                        <div class="notification-icon reminder">⏰</div>
+                        <div class="notification-content">
+                            <div class="notification-header">
+                                <div>
+                                    <div class="notification-title">Assessment Reminder</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">2 days ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-message">
+                                Your quarterly skills assessment is due in <strong>3 days</strong>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge badge-warning">4 skills remaining</span>
+                                </div>
+                            </div>
+                            <div class="notification-actions">
+                                <button class="btn btn-primary btn-small">Continue Assessment</button>
+                                <button class="btn btn-small">Snooze</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="notification-item" data-type="endorsement">
+                        <div class="notification-icon endorsement">💜</div>
+                        <div class="notification-content">
+                            <div class="notification-header">
+                                <div>
+                                    <div class="notification-title">Endorsement Received</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">3 days ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-message">
+                                <strong>Bob Johnson</strong> endorsed you for <span style="color: var(--sc-primary); font-weight: 600;">TypeScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="notification-item" data-type="comment">
+                        <div class="notification-icon comment">💬</div>
+                        <div class="notification-content">
+                            <div class="notification-header">
+                                <div>
+                                    <div class="notification-title">Comment Reply</div>
+                                    <div class="text-muted" style="font-size: 0.75rem;">1 week ago</div>
+                                </div>
+                            </div>
+                            <div class="notification-message">
+                                <strong>Carol White</strong> replied to your comment on the <strong>Learning Hub</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div style="margin-top: var(--sc-space-8);">
+                    <h2 style="margin-bottom: var(--sc-space-4);">Notification Settings</h2>
+
+                    <div class="notification-settings-card">
+                        <h3 style="margin-bottom: var(--sc-space-4);">Email Notifications</h3>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Endorsements</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">Get notified when someone endorses your skills</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Achievements</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">Get notified when you unlock badges</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Comments & Replies</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">Get notified when someone comments on your content</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Mentoring Updates</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">Get notified about mentoring sessions and messages</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Course Completions</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">Get notified when you complete a course</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Assessment Reminders</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">Get reminded about upcoming assessment deadlines</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="notification-settings-card">
+                        <h3 style="margin-bottom: var(--sc-space-4);">Push Notifications</h3>
+                        
+                        <div class="setting-item">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Browser Push Notifications</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">Receive notifications in your browser</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Quiet Hours</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">No notifications from 10 PM to 8 AM</div>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: var(--sc-space-5); text-align: center;">
+                        <button class="btn btn-primary">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        function filterNotifications(type) {
+            const chips = document.querySelectorAll('.filter-chip');
+            chips.forEach(chip => chip.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const notifications = document.querySelectorAll('.notification-item');
+            notifications.forEach(notification => {
+                if (type === 'all') {
+                    notification.style.display = 'flex';
+                } else if (type === 'unread') {
+                    notification.style.display = notification.classList.contains('unread') ? 'flex' : 'none';
+                } else {
+                    notification.style.display = notification.dataset.type === type ? 'flex' : 'none';
+                }
+            });
+        }
+
+        function markAllRead() {
+            const unreadNotifications = document.querySelectorAll('.notification-item.unread');
+            unreadNotifications.forEach(notification => {
+                notification.classList.remove('unread');
+                const dot = notification.querySelector('.unread-dot');
+                if (dot) dot.remove();
+            });
+            alert('All notifications marked as read!');
+        }
+
+        function dismissNotification(button) {
+            const notification = button.closest('.notification-item');
+            notification.style.animation = 'fadeOut 0.3s';
+            setTimeout(() => {
+                notification.remove();
+            }, 300);
+        }
+
+        // Simulate new notification
+        setTimeout(() => {
+            const newNotification = `
+                <div class="notification-item unread" data-type="mentoring" style="animation: fadeIn 0.5s;">
+                    <div class="notification-icon mentoring">🤝</div>
+                    <div class="notification-content">
+                        <div class="notification-header">
+                            <div>
+                                <div class="notification-title">New Mentoring Request</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Just now</div>
+                            </div>
+                        </div>
+                        <div class="notification-message">
+                            <strong>Dave Lee</strong> requested mentoring for <span style="color: var(--sc-primary); font-weight: 600;">React</span>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="btn btn-primary btn-small">Accept</button>
+                            <button class="btn btn-outline btn-small">View Profile</button>
+                            <button class="btn btn-small" onclick="dismissNotification(this)">Decline</button>
+                        </div>
+                    </div>
+                    <span class="unread-dot"></span>
+                </div>
+            `;
+            
+            const list = document.getElementById('notificationsList');
+            list.insertAdjacentHTML('afterbegin', newNotification);
+        }, 5000);
+    </script>
+
+    <style>
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+    </style>
+</body>
+</html>

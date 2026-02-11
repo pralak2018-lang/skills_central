@@ -1,0 +1,73 @@
+{
+  "context": {
+    "business_unit": "Technology function",
+    "strategic_objective": "Assess employee skills to identify gaps and map employees to relevant roles",
+    "timing_reason": "Lack of visibility into skills available within teams and uncertainty about whether the right people are in the right roles",
+    "sponsor": "Confirmed",
+    "initiative_type": "New product/platform"
+  },
+  "users": {
+    "primary_users": {
+      "role": "All employees in the technology function",
+      "count": "UNKNOWN",
+      "skill_level": "General employees with sufficient computer skills",
+      "usage_frequency": "Bi-annual (twice per year)"
+    },
+    "secondary_users": [
+      {
+        "role": "Managers",
+        "usage": "Assess their team members' self-ratings"
+      },
+      {
+        "role": "HR and Leadership",
+        "usage": "View overall skills availability across the organization"
+      }
+    ]
+  },
+  "process": {
+    "current_state": "Annual performance review exists at high level, but no formal granular skill assessment process in place",
+    "manual_steps": "None",
+    "systems_involved": "None",
+    "bottlenecks": "No structured way to identify who has what skills at what level"
+  },
+  "problems": {
+    "pain_points": [
+      "Not knowing who has what skill and at what level",
+      "Uncertainty about whether people are in the right roles",
+      "Lack of visibility into skill gaps between different teams"
+    ],
+    "failure_scenarios": [
+      "Looking for people with specific skills, unable to find them initially, then discovering later that people with those skills were available"
+    ],
+    "root_causes": "No centralized system for tracking and assessing employee skills at granular level"
+  },
+  "impact": {
+    "time_loss": "Time wasted searching for skills that exist but are not visible; delays in project staffing",
+    "financial_impact": "UNKNOWN - not quantified",
+    "risk_exposure": "Suboptimal resource allocation, missed project opportunities, potential skill attrition without awareness",
+    "compliance_impact": "None identified"
+  },
+  "constraints": {
+    "budget": "UNKNOWN - not yet determined",
+    "timeline": "Immediate (≤3 months)",
+    "technical_limits": "Must support single sign-on (SSO)",
+    "legal_regulatory": "Data must be encrypted; proper access control required",
+    "dependencies": "None"
+  },
+  "success": {
+    "kpis": "UNKNOWN - not yet defined",
+    "go_no_go_thresholds": "UNKNOWN",
+    "expected_outcomes": "UNKNOWN - not yet defined",
+    "business_acceptance_criteria": "UNKNOWN"
+  },
+  "requirements": {
+    "skill_framework": "To be created from scratch by central admin team",
+    "assessment_process": "Self-review by employees followed by manager rating",
+    "role_definitions": "To be created from scratch by central admin team",
+    "reports_required": [
+      "Individual skill profiles",
+      "Team skill gap analysis",
+      "Role fit recommendations"
+    ]
+  }
+}

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment - Skills Central</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .progress-header {
+            background: var(--sc-surface);
+            padding: var(--sc-space-5);
+            border-radius: 12px;
+            margin-bottom: var(--sc-space-5);
+            box-shadow: var(--sc-shadow-md);
+        }
+
+        .collaboration-banner {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(46, 125, 50, 0.1));
+            border: 2px solid var(--sc-online);
+            border-radius: 8px;
+            padding: var(--sc-space-4);
+            margin-bottom: var(--sc-space-5);
+            display: flex;
+            align-items: center;
+            gap: var(--sc-space-4);
+        }
+
+        .skill-card {
+            background: var(--sc-surface);
+            border-radius: 12px;
+            padding: var(--sc-space-6);
+            box-shadow: var(--sc-shadow-md);
+            margin-bottom: var(--sc-space-5);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: var(--sc-space-5);
+        }
+
+        .confidence-slider {
+            display: flex;
+            gap: 8px;
+            margin: var(--sc-space-4) 0;
+        }
+
+        .star {
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            opacity: 0.3;
+        }
+
+        .star.filled {
+            opacity: 1;
+            color: #FFD700;
+        }
+
+        .star:hover {
+            transform: scale(1.2);
+        }
+
+        .comments-section {
+            background: var(--sc-bg);
+            border-radius: 8px;
+            padding: var(--sc-space-4);
+            margin-top: var(--sc-space-5);
+        }
+
+        .comment-box {
+            background: var(--sc-surface);
+            border: 1px solid var(--sc-border);
+            border-radius: 8px;
+            padding: var(--sc-space-4);
+            margin-bottom: var(--sc-space-3);
+        }
+
+        .comment-author {
+            display: flex;
+            align-items: center;
+            gap: var(--sc-space-2);
+            margin-bottom: var(--sc-space-2);
+            font-weight: 600;
+        }
+
+        .ai-recommendations {
+            background: linear-gradient(135deg, rgba(124, 77, 255, 0.05), rgba(156, 39, 176, 0.05));
+            border: 2px solid var(--sc-ai-highlight);
+            border-radius: 8px;
+            padding: var(--sc-space-4);
+            margin-top: var(--sc-space-5);
+        }
+
+        .course-recommendation {
+            display: flex;
+            align-items: center;
+            gap: var(--sc-space-3);
+            padding: var(--sc-space-3);
+            background: var(--sc-surface);
+            border-radius: 6px;
+            margin-top: var(--sc-space-2);
+        }
+
+        textarea {
+            width: 100%;
+            padding: var(--sc-space-3);
+            border: 1px solid var(--sc-border);
+            border-radius: 6px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .gap-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .gap-indicator.on-target {
+            background: rgba(46, 125, 50, 0.1);
+            color: var(--sc-success);
+        }
+
+        .gap-indicator.slight-gap {
+            background: rgba(237, 108, 2, 0.1);
+            color: var(--sc-warning);
+        }
+
+        .gap-indicator.critical-gap {
+            background: rgba(211, 47, 47, 0.1);
+            color: var(--sc-error);
+        }
+
+        .endorsement-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--sc-secondary);
+            font-weight: 600;
+        }
+
+        .auto-save-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--sc-success);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">⚡ Skills Central</div>
+        <div class="header-actions">
+            <button class="btn btn-outline btn-small" onclick="window.location.href='index.html'">← Back to Gallery</button>
+            <button class="btn btn-outline btn-small" id="saveDraft">Save Draft</button>
+            <button class="btn btn-small">🔔 2</button>
+            <button class="btn btn-small" onclick="toggleDarkMode()">🌙</button>
+            <button class="btn btn-primary btn-small">👤 John Doe</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">🏠 Dashboard</a></li>
+                <li class="nav-item"><a href="assessment.html" class="nav-link active">📝 Assessment</a></li>
+                <li class="nav-item"><a href="learning-hub.html" class="nav-link">📚 Learning</a></li>
+                <li class="nav-item"><a href="social-hub.html" class="nav-link">👥 Social</a></li>
+                <li class="nav-item"><a href="gamification.html" class="nav-link">🏆 Achievements</a></li>
+            </ul>
+
+            <div style="margin-top: var(--sc-space-6); padding-top: var(--sc-space-4); border-top: 1px solid var(--sc-border);">
+                <h4 style="margin-bottom: var(--sc-space-3); font-size: 0.875rem;">PROGRESS</h4>
+                <div style="text-align: center; padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px;">
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--sc-primary);">16/20</div>
+                    <div class="text-muted" style="font-size: 0.875rem;">Skills Rated</div>
+                    <div class="progress-bar" style="margin-top: var(--sc-space-3);">
+                        <div class="progress-fill success" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h1 style="margin-bottom: var(--sc-space-5);">Self-Assessment</h1>
+
+            <!-- Progress Header -->
+            <div class="progress-header">
+                <div class="flex-between mb-4">
+                    <div>
+                        <h3 style="margin-bottom: 4px;">H1 2026 Cycle</h3>
+                        <p class="text-muted">Due: February 28, 2026</p>
+                    </div>
+                    <span class="auto-save-indicator">
+                        🟢 Auto-saved 2 minutes ago
+                    </span>
+                </div>
+                <div>
+                    <div class="flex-between mb-4">
+                        <span>Overall Progress</span>
+                        <span style="font-weight: bold;">16/20 skills (80%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill success" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-Time Collaboration Banner -->
+            <div class="collaboration-banner">
+                <span style="font-size: 1.5rem;">👥</span>
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">
+                        Alice Smith (Manager) is viewing this page
+                        <span class="presence-indicator online"></span>
+                    </div>
+                    <div class="text-muted" style="font-size: 0.875rem;">💬 1 new comment on "React"</div>
+                </div>
+            </div>
+
+            <!-- Skill Card: React -->
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div>
+                        <h2 style="margin-bottom: 8px;">React</h2>
+                        <p class="text-muted">Frontend Framework</p>
+                    </div>
+                    <span class="endorsement-count">
+                        ❤️ Endorsed by 3
+                    </span>
+                </div>
+
+                <div style="margin-bottom: var(--sc-space-5);">
+                    <h4 style="margin-bottom: var(--sc-space-3);">Rate your current level:</h4>
+                    <div class="skill-rating">
+                        <button class="rating-btn" onclick="selectRating(this, 1)">⭐ Beginner</button>
+                        <button class="rating-btn" onclick="selectRating(this, 2)">⭐⭐ Intermediate</button>
+                        <button class="rating-btn selected" onclick="selectRating(this, 3)">⭐⭐⭐ Advanced</button>
+                        <button class="rating-btn" onclick="selectRating(this, 4)">⭐⭐⭐⭐ Expert</button>
+                        <button class="rating-btn" onclick="selectRating(this, 5)">⭐⭐⭐⭐⭐ Master</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: var(--sc-space-5);">
+                    <h4 style="margin-bottom: var(--sc-space-3);">Confidence: <span id="confidenceValue">4/5</span></h4>
+                    <div class="confidence-slider">
+                        <span class="star filled" onclick="setConfidence(1)">★</span>
+                        <span class="star filled" onclick="setConfidence(2)">★</span>
+                        <span class="star filled" onclick="setConfidence(3)">★</span>
+                        <span class="star filled" onclick="setConfidence(4)">★</span>
+                        <span class="star" onclick="setConfidence(5)">★</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: var(--sc-space-5);">
+                    <div class="flex-between mb-4">
+                        <span>Target Level: <strong>⭐⭐⭐ Advanced</strong></span>
+                        <span class="gap-indicator on-target">🟢 On Target!</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: var(--sc-space-5);">
+                    <h4 style="margin-bottom: var(--sc-space-3);">Comments:</h4>
+                    <textarea placeholder="Describe your experience, projects, and accomplishments with this skill...">Built 3 production React apps this year. Implemented hooks, context, and custom components for our dashboard redesign project.</textarea>
+                </div>
+
+                <!-- Collaborative Comments -->
+                <div class="comments-section">
+                    <h4 style="margin-bottom: var(--sc-space-3);">💬 1 Comment:</h4>
+                    <div class="comment-box">
+                        <div class="comment-author">
+                            <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--sc-primary-light); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.875rem;">AS</span>
+                            <span>Alice Smith (Manager)</span>
+                            <span class="presence-indicator online"></span>
+                            <span class="text-muted" style="font-size: 0.875rem;">• 5 min ago</span>
+                        </div>
+                        <p>"Great progress on React! Your recent work on the dashboard project shows mastery."</p>
+                        <button class="btn btn-outline btn-small" style="margin-top: var(--sc-space-2);">Reply</button>
+                    </div>
+                    <button class="btn btn-outline btn-small">+ Add Comment</button>
+                </div>
+
+                <!-- AI Recommendations -->
+                <div class="ai-recommendations">
+                    <h4 style="margin-bottom: var(--sc-space-3);">🤖 AI Recommendations:</h4>
+                    <p class="text-muted" style="margin-bottom: var(--sc-space-3); font-size: 0.875rem;">Based on your current level and learning goals</p>
+                    
+                    <div class="course-recommendation">
+                        <span style="font-size: 2rem;">📘</span>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">Advanced React Patterns</div>
+                            <div class="text-muted" style="font-size: 0.875rem;">LinkedIn Learning • 3 hours</div>
+                        </div>
+                        <button class="btn btn-outline btn-small">Add to Path</button>
+                    </div>
+                    
+                    <div class="course-recommendation">
+                        <span style="font-size: 2rem;">📗</span>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">React Performance Optimization</div>
+                            <div class="text-muted" style="font-size: 0.875rem;">Pluralsight • 4 hours</div>
+                        </div>
+                        <button class="btn btn-outline btn-small">Add to Path</button>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%; margin-top: var(--sc-space-3);">Generate Learning Path →</button>
+                </div>
+            </div>
+
+            <!-- Skill Card: C# (with gap) -->
+            <div class="skill-card" style="border-left: 4px solid var(--sc-warning);">
+                <div class="skill-header">
+                    <div>
+                        <h2 style="margin-bottom: 8px;">C#</h2>
+                        <p class="text-muted">Backend Programming Language</p>
+                    </div>
+                    <span class="endorsement-count">
+                        ❤️ Endorsed by 2
+                    </span>
+                </div>
+
+                <div style="margin-bottom: var(--sc-space-5);">
+                    <h4 style="margin-bottom: var(--sc-space-3);">Rate your current level:</h4>
+                    <div class="skill-rating">
+                        <button class="rating-btn" onclick="selectRating(this, 1)">⭐ Beginner</button>
+                        <button class="rating-btn selected" onclick="selectRating(this, 2)">⭐⭐ Intermediate</button>
+                        <button class="rating-btn" onclick="selectRating(this, 3)">⭐⭐⭐ Advanced</button>
+                        <button class="rating-btn" onclick="selectRating(this, 4)">⭐⭐⭐⭐ Expert</button>
+                        <button class="rating-btn" onclick="selectRating(this, 5)">⭐⭐⭐⭐⭐ Master</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: var(--sc-space-5);">
+                    <h4 style="margin-bottom: var(--sc-space-3);">Confidence: <span>3/5</span></h4>
+                    <div class="confidence-slider">
+                        <span class="star filled" onclick="setConfidence(1)">★</span>
+                        <span class="star filled" onclick="setConfidence(2)">★</span>
+                        <span class="star filled" onclick="setConfidence(3)">★</span>
+                        <span class="star" onclick="setConfidence(4)">★</span>
+                        <span class="star" onclick="setConfidence(5)">★</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: var(--sc-space-5);">
+                    <div class="flex-between mb-4">
+                        <span>Target Level: <strong>⭐⭐⭐ Advanced</strong></span>
+                        <span class="gap-indicator slight-gap">🟡 Gap: -1 level</span>
+                    </div>
+                    <div style="padding: var(--sc-space-4); background: rgba(237, 108, 2, 0.05); border-left: 4px solid var(--sc-warning); border-radius: 6px;">
+                        <strong>💡 Recommendation:</strong> Complete 2-3 advanced C# courses to reach your target level.
+                    </div>
+                </div>
+
+                <div style="margin-bottom: var(--sc-space-5);">
+                    <h4 style="margin-bottom: var(--sc-space-3);">Comments:</h4>
+                    <textarea placeholder="Describe your experience with C#...">Working on C# backend services but need more experience with advanced patterns like CQRS and event sourcing.</textarea>
+                </div>
+
+                <div class="ai-recommendations">
+                    <h4 style="margin-bottom: var(--sc-space-3);">🤖 Suggested Courses to Close Gap:</h4>
+                    <div class="course-recommendation">
+                        <span style="font-size: 2rem;">📕</span>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">Advanced C# Design Patterns</div>
+                            <div class="text-muted" style="font-size: 0.875rem;">Pluralsight • 5 hours</div>
+                        </div>
+                        <button class="btn btn-primary btn-small">Start Learning</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex-between" style="padding: var(--sc-space-5); background: var(--sc-surface); border-radius: 12px; box-shadow: var(--sc-shadow-md);">
+                <button class="btn btn-outline">Save Draft</button>
+                <button class="btn btn-primary" onclick="submitAssessment()">Submit Assessment →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let confidenceLevel = 4;
+        let autoSaveTimer;
+
+        function selectRating(btn, level) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            autoSave();
+        }
+
+        function setConfidence(level) {
+            confidenceLevel = level;
+            const stars = document.querySelectorAll('.confidence-slider .star');
+            stars.forEach((star, index) => {
+                star.classList.toggle('filled', index < level);
+            });
+            document.getElementById('confidenceValue').textContent = `${level}/5`;
+            autoSave();
+        }
+
+        function autoSave() {
+            clearTimeout(autoSaveTimer);
+            const indicator = document.querySelector('.auto-save-indicator');
+            indicator.innerHTML = '⏳ Saving...';
+            
+            autoSaveTimer = setTimeout(() => {
+                indicator.innerHTML = '🟢 Auto-saved just now';
+            }, 1000);
+        }
+
+        function submitAssessment() {
+            if (confirm('Are you sure you want to submit your assessment? You won\'t be able to edit it after submission.')) {
+                // Show confetti animation
+                alert('🎉 Assessment submitted successfully! You earned the "Early Bird" badge (+50 points)');
+                window.location.href = 'dashboard.html';
+            }
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Simulate typing indicator
+        setTimeout(() => {
+            const banner = document.querySelector('.collaboration-banner');
+            banner.innerHTML += '<div style="font-size: 0.875rem; margin-top: 8px;"><em>Alice is typing a comment...</em></div>';
+        }, 5000);
+
+        // Auto-save on text input
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.addEventListener('input', autoSave);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile View - Skills Central</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #F5F5F5;
+        }
+
+        .mobile-container {
+            max-width: 430px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        .mobile-header {
+            background: white;
+            padding: 16px;
+            border-bottom: 1px solid var(--sc-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-content {
+            padding: 16px;
+        }
+
+        .mobile-card {
+            background: white;
+            border: 1px solid var(--sc-border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border-top: 1px solid var(--sc-border);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 8px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: var(--sc-muted);
+            min-height: 56px;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--sc-primary);
+        }
+
+        .mobile-nav-icon {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .mobile-nav-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .stat-row-mobile {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .stat-box-mobile {
+            text-align: center;
+            padding: 16px 8px;
+            background: var(--sc-bg);
+            border-radius: 8px;
+        }
+
+        .stat-number-mobile {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: var(--sc-primary);
+            margin-bottom: 4px;
+        }
+
+        .skill-row-mobile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--sc-border);
+        }
+
+        .skill-row-mobile:last-child {
+            border-bottom: none;
+        }
+
+        .hamburger-menu {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger-line {
+            width: 100%;
+            height: 3px;
+            background: var(--sc-text);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .swipe-indicator {
+            text-align: center;
+            padding: 8px;
+            color: var(--sc-muted);
+            font-size: 0.875rem;
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(var(--sc-primary) 0% 75%, #E0E0E0 75% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .progress-circle-inner {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .mobile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .touch-target {
+            min-height: 48px;
+            min-width: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab-button {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--sc-primary);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s;
+        }
+
+        .fab-button:active {
+            transform: scale(0.95);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--sc-error);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <div class="hamburger-menu" onclick="alert('Menu opened!')">
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+                <div class="hamburger-line"></div>
+            </div>
+            <div style="font-weight: bold; font-size: 1.1rem;">⚡ Skills Central</div>
+            <div style="position: relative;">
+                <button class="touch-target" style="background: none; border: none; font-size: 1.25rem; cursor: pointer;">
+                    🔔
+                    <span class="notification-badge">3</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Content -->
+        <div class="mobile-content">
+            <!-- Welcome Section -->
+            <div class="mobile-card" style="background: linear-gradient(135deg, var(--sc-primary) 0%, var(--sc-secondary) 100%); color: white; border: none;">
+                <h2 style="color: white; margin-bottom: 8px;">Welcome back, John! 👋</h2>
+                <p style="opacity: 0.9; margin-bottom: 16px;">Let's continue your skills journey</p>
+                
+                <div class="stat-row-mobile">
+                    <div class="stat-box-mobile" style="background: rgba(255, 255, 255, 0.2); color: white;">
+                        <div class="stat-number-mobile" style="color: white;">80%</div>
+                        <div style="font-size: 0.75rem;">Assessment</div>
+                    </div>
+                    <div class="stat-box-mobile" style="background: rgba(255, 255, 255, 0.2); color: white;">
+                        <div class="stat-number-mobile" style="color: white;">5</div>
+                        <div style="font-size: 0.75rem;">Courses</div>
+                    </div>
+                    <div class="stat-box-mobile" style="background: rgba(255, 255, 255, 0.2); color: white;">
+                        <div class="stat-number-mobile" style="color: white;">#2</div>
+                        <div style="font-size: 0.75rem;">Rank</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div style="margin-bottom: 24px;">
+                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Quick Actions</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                    <button class="mobile-card touch-target" style="cursor: pointer; border: 1px solid var(--sc-primary); text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 4px;">📝</div>
+                        <div style="font-weight: 600; color: var(--sc-primary);">Continue Assessment</div>
+                    </button>
+                    <button class="mobile-card touch-target" style="cursor: pointer; border: 1px solid var(--sc-secondary); text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 4px;">📚</div>
+                        <div style="font-weight: 600; color: var(--sc-secondary);">Browse Courses</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Assessment Progress -->
+            <div class="mobile-card">
+                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Assessment Progress</h3>
+                
+                <div class="progress-circle">
+                    <div class="progress-circle-inner">75%</div>
+                </div>
+                
+                <div style="text-align: center; margin-bottom: 16px;">
+                    <div style="font-weight: 600; margin-bottom: 4px;">15 of 20 skills</div>
+                    <div class="text-muted" style="font-size: 0.875rem;">5 skills remaining</div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;">Continue</button>
+            </div>
+
+            <!-- Top Skill Gaps -->
+            <div class="mobile-card">
+                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Top Skill Gaps</h3>
+                
+                <div class="skill-row-mobile">
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">C#</div>
+                        <div class="text-muted" style="font-size: 0.875rem;">Gap: -1 level</div>
+                    </div>
+                    <button class="btn btn-small btn-outline touch-target">Close Gap</button>
+                </div>
+
+                <div class="skill-row-mobile">
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">Azure DevOps</div>
+                        <div class="text-muted" style="font-size: 0.875rem;">Gap: -1 level</div>
+                    </div>
+                    <button class="btn btn-small btn-outline touch-target">Close Gap</button>
+                </div>
+            </div>
+
+            <!-- Recent Achievements -->
+            <div class="mobile-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <h3 style="font-size: 1.1rem; margin: 0;">Recent Achievements</h3>
+                    <a href="#" style="color: var(--sc-primary); font-size: 0.875rem; text-decoration: none;">View All</a>
+                </div>
+
+                <div style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px;">
+                    <div style="text-align: center; min-width: 100px;">
+                        <div style="font-size: 3rem; margin-bottom: 8px;">🏆</div>
+                        <div style="font-weight: 600; font-size: 0.875rem;">Early Bird</div>
+                        <span class="mobile-badge" style="background: rgba(25, 118, 210, 0.2); color: var(--sc-primary); margin-top: 4px;">RARE</span>
+                    </div>
+                    <div style="text-align: center; min-width: 100px;">
+                        <div style="font-size: 3rem; margin-bottom: 8px;">🌟</div>
+                        <div style="font-weight: 600; font-size: 0.875rem;">Perfectionist</div>
+                        <span class="mobile-badge" style="background: rgba(156, 39, 176, 0.2); color: var(--sc-secondary); margin-top: 4px;">EPIC</span>
+                    </div>
+                    <div style="text-align: center; min-width: 100px;">
+                        <div style="font-size: 3rem; margin-bottom: 8px;">💼</div>
+                        <div style="font-weight: 600; font-size: 0.875rem;">Team Player</div>
+                        <span class="mobile-badge" style="background: rgba(25, 118, 210, 0.2); color: var(--sc-primary); margin-top: 4px;">RARE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Learning -->
+            <div class="mobile-card">
+                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Continue Learning</h3>
+                
+                <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                    <div style="width: 60px; height: 60px; border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); flex-shrink: 0;"></div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; margin-bottom: 4px;">React Performance</div>
+                        <div class="text-muted" style="font-size: 0.875rem; margin-bottom: 8px;">LinkedIn Learning • 4 hrs</div>
+                        <div class="progress-bar" style="height: 6px;">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <div style="font-size: 0.75rem; margin-top: 4px; color: var(--sc-primary);">75% complete</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;">Continue Course</button>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="mobile-card">
+                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Recent Activity</h3>
+                
+                <div style="display: flex; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--sc-border); margin-bottom: 12px;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--sc-secondary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">AS</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 4px;">Alice Smith endorsed you</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">for React • 2 hours ago</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--sc-border); margin-bottom: 12px;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--sc-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">🏆</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 4px;">You earned a badge!</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Early Bird (+50 points) • 1 day ago</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--sc-success); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0;">BJ</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 0.875rem; margin-bottom: 4px;">Bob Johnson completed a course</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">TypeScript Fundamentals • 2 days ago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Swipe Indicator -->
+            <div class="swipe-indicator">
+                ← Swipe to navigate between sections →
+            </div>
+
+            <!-- Design System Preview -->
+            <div style="margin-top: 24px; padding: 16px; background: var(--sc-bg); border-radius: 12px;">
+                <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Mobile Design Patterns</h3>
+                
+                <div style="margin-bottom: 16px;">
+                    <div style="font-weight: 600; margin-bottom: 8px;">Touch Targets</div>
+                    <div class="text-muted" style="font-size: 0.875rem; margin-bottom: 8px;">Minimum 48x48px for comfortable tapping</div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="touch-target" style="background: var(--sc-primary); color: white; border: none; border-radius: 8px;">✓</button>
+                        <button class="touch-target" style="background: var(--sc-surface); border: 1px solid var(--sc-border); border-radius: 8px;">✗</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <div style="font-weight: 600; margin-bottom: 8px;">Bottom Navigation</div>
+                    <div class="text-muted" style="font-size: 0.875rem;">Fixed bottom bar with 5 primary actions</div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <div style="font-weight: 600; margin-bottom: 8px;">Card-Based Layout</div>
+                    <div class="text-muted" style="font-size: 0.875rem;">Scrollable cards with clear hierarchy</div>
+                </div>
+
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 8px;">Floating Action Button</div>
+                    <div class="text-muted" style="font-size: 0.875rem;">Primary action always accessible (see bottom right →)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Action Button -->
+        <button class="fab-button" onclick="alert('Quick action! (e.g., Start Assessment)')">
+            ✨
+        </button>
+
+        <!-- Mobile Bottom Navigation -->
+        <div class="mobile-nav">
+            <a href="#" class="mobile-nav-item active">
+                <div class="mobile-nav-icon">🏠</div>
+                <div class="mobile-nav-label">Home</div>
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <div class="mobile-nav-icon">📝</div>
+                <div class="mobile-nav-label">Assess</div>
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <div class="mobile-nav-icon">📚</div>
+                <div class="mobile-nav-label">Learn</div>
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <div class="mobile-nav-icon">👥</div>
+                <div class="mobile-nav-label">Social</div>
+            </a>
+            <a href="#" class="mobile-nav-item">
+                <div class="mobile-nav-icon">📊</div>
+                <div class="mobile-nav-label">Analytics</div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Simulate touch feedback
+        document.querySelectorAll('.touch-target, .mobile-nav-item, .mobile-card').forEach(element => {
+            element.addEventListener('touchstart', function() {
+                this.style.opacity = '0.7';
+            });
+            element.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+        });
+
+        // Mobile nav active state
+        document.querySelectorAll('.mobile-nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.mobile-nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Simulate pull-to-refresh
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            const touchY = e.touches[0].clientY;
+            const touchDiff = touchY - touchStartY;
+            
+            if (touchDiff > 100 && window.scrollY === 0) {
+                console.log('Pull to refresh triggered!');
+            }
+        });
+    </script>
+</body>
+</html>

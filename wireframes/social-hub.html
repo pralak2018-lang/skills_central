@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Hub - Skills Central</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tabs {
+            display: flex;
+            gap: var(--sc-space-2);
+            margin-bottom: var(--sc-space-5);
+            border-bottom: 2px solid var(--sc-border);
+        }
+
+        .tab {
+            padding: var(--sc-space-3) var(--sc-space-5);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: var(--sc-font-medium);
+            color: var(--sc-text-muted);
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: var(--sc-primary);
+        }
+
+        .tab.active {
+            color: var(--sc-primary);
+            border-bottom-color: var(--sc-primary);
+        }
+
+        .activity-feed-item {
+            background: var(--sc-surface);
+            border-radius: 12px;
+            padding: var(--sc-space-5);
+            margin-bottom: var(--sc-space-4);
+            box-shadow: var(--sc-shadow-md);
+            transition: all 0.2s;
+        }
+
+        .activity-feed-item:hover {
+            box-shadow: var(--sc-shadow-lg);
+        }
+
+        .activity-header {
+            display: flex;
+            gap: var(--sc-space-3);
+            margin-bottom: var(--sc-space-3);
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--sc-primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .activity-actions {
+            display: flex;
+            gap: var(--sc-space-4);
+            margin-top: var(--sc-space-3);
+            padding-top: var(--sc-space-3);
+            border-top: 1px solid var(--sc-border);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border: none;
+            background: var(--sc-bg);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .action-btn:hover {
+            background: var(--sc-border);
+        }
+
+        .action-btn.active {
+            color: var(--sc-primary);
+            background: rgba(25, 118, 210, 0.1);
+        }
+
+        .quick-actions {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--sc-space-3);
+            z-index: 100;
+        }
+
+        .quick-action-btn {
+            background: var(--sc-primary);
+            color: white;
+            border: none;
+            padding: var(--sc-space-4);
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            cursor: pointer;
+            box-shadow: var(--sc-shadow-lg);
+            transition: all 0.2s;
+            font-size: 1.5rem;
+        }
+
+        .quick-action-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--sc-shadow-xl);
+        }
+
+        .endorsement-card {
+            background: var(--sc-surface);
+            border-radius: 12px;
+            padding: var(--sc-space-5);
+            margin-bottom: var(--sc-space-4);
+            box-shadow: var(--sc-shadow-md);
+            border-left: 4px solid var(--sc-secondary);
+        }
+
+        .mentoring-card {
+            background: var(--sc-surface);
+            border-radius: 12px;
+            padding: var(--sc-space-5);
+            margin-bottom: var(--sc-space-4);
+            box-shadow: var(--sc-shadow-md);
+        }
+
+        .connection-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .connection-status.active {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--sc-success);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">⚡ Skills Central</div>
+        <div class="header-actions">
+            <button class="btn btn-outline btn-small" onclick="window.location.href='index.html'">← Back to Gallery</button>
+            <button class="btn btn-small">🔔 4</button>
+            <button class="btn btn-small" onclick="toggleDarkMode()">🌙</button>
+            <button class="btn btn-primary btn-small">👤 John Doe</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">🏠 Dashboard</a></li>
+                <li class="nav-item"><a href="assessment.html" class="nav-link">📝 Assessment</a></li>
+                <li class="nav-item"><a href="learning-hub.html" class="nav-link">📚 Learning</a></li>
+                <li class="nav-item"><a href="social-hub.html" class="nav-link active">👥 Social</a></li>
+                <li class="nav-item"><a href="gamification.html" class="nav-link">🏆 Achievements</a></li>
+            </ul>
+
+            <div style="margin-top: var(--sc-space-6); padding-top: var(--sc-space-4); border-top: 1px solid var(--sc-border);">
+                <h4 style="margin-bottom: var(--sc-space-3); font-size: 0.875rem;">YOUR IMPACT</h4>
+                <div style="padding: var(--sc-space-3); background: var(--sc-bg); border-radius: 8px; margin-bottom: var(--sc-space-2);">
+                    <div class="text-muted" style="font-size: 0.875rem;">Endorsements</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--sc-secondary);">8 received</div>
+                </div>
+                <div style="padding: var(--sc-space-3); background: var(--sc-bg); border-radius: 8px;">
+                    <div class="text-muted" style="font-size: 0.875rem;">Mentoring</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--sc-success);">2 active</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h1 style="margin-bottom: var(--sc-space-5);">Social & Collaboration</h1>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('feed')">Activity Feed</button>
+                <button class="tab" onclick="showTab('endorsements')">Endorsements</button>
+                <button class="tab" onclick="showTab('mentoring')">Mentoring</button>
+                <button class="tab" onclick="showTab('marketplace')">Skill Marketplace</button>
+            </div>
+
+            <!-- Activity Feed Tab -->
+            <div id="feedTab">
+                <div class="activity-feed-item fade-in">
+                    <div class="activity-header">
+                        <div class="avatar" style="background: var(--sc-secondary);">AS</div>
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: var(--sc-space-2); margin-bottom: 4px;">
+                                <strong>Alice Smith</strong>
+                                <span class="presence-indicator online"></span>
+                                <span class="text-muted" style="font-size: 0.875rem;">• 5 minutes ago</span>
+                            </div>
+                            <div class="text-muted" style="font-size: 0.875rem;">endorsed John Doe for React</div>
+                        </div>
+                    </div>
+                    <p>"John built amazing React components for our dashboard project!"</p>
+                    <div class="activity-actions">
+                        <button class="action-btn active">
+                            <span>👍</span>
+                            <span>5</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>💬</span>
+                            <span>2</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>🔗</span>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="activity-feed-item fade-in">
+                    <div class="activity-header">
+                        <div class="avatar" style="background: var(--sc-success);">YOU</div>
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: var(--sc-space-2); margin-bottom: 4px;">
+                                <strong>You</strong>
+                                <span class="text-muted" style="font-size: 0.875rem;">• 1 hour ago</span>
+                            </div>
+                            <div class="text-muted" style="font-size: 0.875rem;">earned the 🏆 Early Bird achievement</div>
+                        </div>
+                    </div>
+                    <p>+50 points for submitting assessment within first 7 days!</p>
+                    <div class="activity-actions">
+                        <button class="action-btn active">
+                            <span>👏</span>
+                            <span>12</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>💬</span>
+                            <span>5</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="activity-feed-item fade-in">
+                    <div class="activity-header">
+                        <div class="avatar" style="background: var(--sc-info);">BJ</div>
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: var(--sc-space-2); margin-bottom: 4px;">
+                                <strong>Bob Johnson</strong>
+                                <span class="presence-indicator online"></span>
+                                <span class="text-muted" style="font-size: 0.875rem;">• 2 hours ago</span>
+                            </div>
+                            <div class="text-muted" style="font-size: 0.875rem;">completed "Advanced TypeScript" course</div>
+                        </div>
+                    </div>
+                    <p>🎓 Just finished the Advanced TypeScript course! Now seeking a TypeScript mentor to level up.</p>
+                    <div class="activity-actions">
+                        <button class="action-btn active">
+                            <span>👍</span>
+                            <span>8</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>💬</span>
+                            <span>3</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>🤝</span>
+                            <span>Offer Help</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline" style="width: 100%; margin-top: var(--sc-space-4);">Load More ↓</button>
+            </div>
+
+            <!-- Endorsements Tab -->
+            <div id="endorsementsTab" style="display: none;">
+                <div style="display: flex; gap: var(--sc-space-3); margin-bottom: var(--sc-space-5);">
+                    <button class="btn btn-primary">Received (8)</button>
+                    <button class="btn btn-outline">Given (5)</button>
+                    <select style="margin-left: auto; padding: 10px; border: 1px solid var(--sc-border); border-radius: 6px;">
+                        <option>Sort: Recent</option>
+                        <option>Sort: Skill</option>
+                    </select>
+                </div>
+
+                <div class="endorsement-card">
+                    <div style="display: flex; gap: var(--sc-space-3); margin-bottom: var(--sc-space-4);">
+                        <div class="avatar" style="background: var(--sc-secondary);">AS</div>
+                        <div style="flex: 1;">
+                            <div style="margin-bottom: 8px;">
+                                <strong>Alice Smith</strong> endorsed you for <strong style="color: var(--sc-primary);">React</strong>
+                            </div>
+                            <div class="text-muted" style="font-size: 0.875rem;">2 hours ago</div>
+                        </div>
+                    </div>
+                    <p style="padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px; margin-bottom: var(--sc-space-3);">
+                        "John is an expert in React! He mentored me on hooks and helped me understand advanced patterns."
+                    </p>
+                    <div style="display: flex; gap: var(--sc-space-2);">
+                        <button class="btn btn-primary btn-small">Thank Alice</button>
+                        <button class="btn btn-outline btn-small">Endorse Back: Azure →</button>
+                    </div>
+                </div>
+
+                <div class="endorsement-card">
+                    <div style="display: flex; gap: var(--sc-space-3); margin-bottom: var(--sc-space-4);">
+                        <div class="avatar" style="background: var(--sc-info);">BJ</div>
+                        <div style="flex: 1;">
+                            <div style="margin-bottom: 8px;">
+                                <strong>Bob Johnson</strong> endorsed you for <strong style="color: var(--sc-primary);">TypeScript</strong>
+                            </div>
+                            <div class="text-muted" style="font-size: 0.875rem;">1 day ago</div>
+                        </div>
+                    </div>
+                    <p style="padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px; margin-bottom: var(--sc-space-3);">
+                        "John helped me debug a complex TypeScript issue. His knowledge of generics is impressive!"
+                    </p>
+                    <div style="display: flex; gap: var(--sc-space-2);">
+                        <button class="btn btn-primary btn-small">Thank Bob</button>
+                        <button class="btn btn-outline btn-small">Endorse Back: Node.js →</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" style="width: 100%; margin-top: var(--sc-space-4);">+ Endorse Someone</button>
+            </div>
+
+            <!-- Mentoring Tab -->
+            <div id="mentoringTab" style="display: none;">
+                <div style="display: flex; gap: var(--sc-space-3); margin-bottom: var(--sc-space-5);">
+                    <button class="btn btn-primary">As Mentee (2)</button>
+                    <button class="btn btn-outline">As Mentor (1)</button>
+                </div>
+
+                <h3 style="margin-bottom: var(--sc-space-4);">Active Connections</h3>
+
+                <div class="mentoring-card">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--sc-space-4);">
+                        <div style="display: flex; gap: var(--sc-space-3);">
+                            <div class="avatar" style="background: var(--sc-secondary); width: 64px; height: 64px; font-size: 1.5rem;">AS</div>
+                            <div>
+                                <h4 style="margin-bottom: 4px;">Alice Smith</h4>
+                                <div class="text-muted" style="font-size: 0.875rem;">Senior Architect</div>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge badge-info">Mentoring you in: React</span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="connection-status active">
+                            ● Active
+                        </span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sc-space-4); margin-bottom: var(--sc-space-4); padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px;">
+                        <div>
+                            <div class="text-muted" style="font-size: 0.875rem;">Sessions</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;">3</div>
+                        </div>
+                        <div>
+                            <div class="text-muted" style="font-size: 0.875rem;">Next Session</div>
+                            <div style="font-weight: 600;">Feb 15, 2:00 PM</div>
+                        </div>
+                        <div>
+                            <div class="text-muted" style="font-size: 0.875rem;">Rating</div>
+                            <div style="font-size: 1.25rem;">⭐⭐⭐⭐⭐</div>
+                        </div>
+                    </div>
+                    <details>
+                        <summary style="cursor: pointer; padding: var(--sc-space-2); font-weight: 600;">Latest Notes</summary>
+                        <p style="padding: var(--sc-space-3); background: var(--sc-bg); border-radius: 6px; margin-top: var(--sc-space-2);">
+                            "Discussed React hooks best practices. Alice explained useCallback and useMemo with real-world examples. Next session: Performance optimization techniques."
+                        </p>
+                    </details>
+                    <div style="display: flex; gap: var(--sc-space-2); margin-top: var(--sc-space-4);">
+                        <button class="btn btn-primary btn-small">Schedule Session</button>
+                        <button class="btn btn-outline btn-small">View History</button>
+                        <button class="btn btn-outline btn-small">Send Message</button>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: var(--sc-space-3); margin-top: var(--sc-space-5);">
+                    <button class="btn btn-secondary">🔍 Find a Mentor</button>
+                    <button class="btn btn-outline">✋ Offer Mentoring</button>
+                </div>
+            </div>
+
+            <!-- Marketplace Tab -->
+            <div id="marketplaceTab" style="display: none;">
+                <div style="display: flex; gap: var(--sc-space-3); margin-bottom: var(--sc-space-5);">
+                    <button class="btn btn-primary">I'm offering help</button>
+                    <button class="btn btn-secondary">I'm seeking help</button>
+                </div>
+
+                <div style="display: flex; gap: var(--sc-space-3); margin-bottom: var(--sc-space-5);">
+                    <select style="padding: 10px; border: 1px solid var(--sc-border); border-radius: 6px;">
+                        <option>All Skills</option>
+                        <option>React</option>
+                        <option>TypeScript</option>
+                        <option>Azure</option>
+                    </select>
+                    <select style="padding: 10px; border: 1px solid var(--sc-border); border-radius: 6px;">
+                        <option>Type: All</option>
+                        <option>Offering</option>
+                        <option>Seeking</option>
+                    </select>
+                    <input type="search" placeholder="Search..." style="flex: 1; padding: 10px; border: 1px solid var(--sc-border); border-radius: 6px;">
+                </div>
+
+                <h3 style="margin-bottom: var(--sc-space-4);">🤝 Offering Help</h3>
+
+                <div class="mentoring-card" style="border-left: 4px solid var(--sc-success);">
+                    <div style="display: flex; gap: var(--sc-space-3); margin-bottom: var(--sc-space-3);">
+                        <div class="avatar" style="background: var(--sc-success); width: 56px; height: 56px;">YOU</div>
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: var(--sc-space-2); margin-bottom: 4px;">
+                                <strong>John Doe (You)</strong>
+                                <span class="badge badge-info">Senior Engineer</span>
+                                <span class="presence-indicator online"></span>
+                            </div>
+                            <div><span class="badge badge-success">Offering help with: React</span></div>
+                        </div>
+                    </div>
+                    <p style="padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px; margin-bottom: var(--sc-space-3);">
+                        "Happy to mentor anyone learning React. 10+ years experience with production apps."
+                    </p>
+                    <div class="text-muted" style="font-size: 0.875rem;">Posted: 1 week ago</div>
+                </div>
+
+                <h3 style="margin: var(--sc-space-6) 0 var(--sc-space-4);">🔍 Seeking Help</h3>
+
+                <div class="mentoring-card" style="border-left: 4px solid var(--sc-warning);">
+                    <div style="display: flex; gap: var(--sc-space-3); margin-bottom: var(--sc-space-3);">
+                        <div class="avatar" style="background: var(--sc-warning); width: 56px; height: 56px;">CW</div>
+                        <div style="flex: 1;">
+                            <div style="display: flex; align-items: center; gap: var(--sc-space-2); margin-bottom: 4px;">
+                                <strong>Carol White</strong>
+                                <span class="badge badge-info">Engineer</span>
+                                <span class="presence-indicator online"></span>
+                            </div>
+                            <div><span class="badge badge-warning">Seeking help with: Azure DevOps</span></div>
+                        </div>
+                    </div>
+                    <p style="padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px; margin-bottom: var(--sc-space-3);">
+                        "Need help setting up CI/CD pipelines for our project. Looking for someone with Azure DevOps experience."
+                    </p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="text-muted" style="font-size: 0.875rem;">Posted: 2 hours ago</div>
+                        <button class="btn btn-primary btn-small">Offer Help →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <button class="quick-action-btn" title="Post Update">💬</button>
+        <button class="quick-action-btn" title="Endorse Someone" style="background: var(--sc-secondary);">❤️</button>
+        <button class="quick-action-btn" title="Find Mentor" style="background: var(--sc-success);">🤝</button>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.getElementById('feedTab').style.display = tabName === 'feed' ? 'block' : 'none';
+            document.getElementById('endorsementsTab').style.display = tabName === 'endorsements' ? 'block' : 'none';
+            document.getElementById('mentoringTab').style.display = tabName === 'mentoring' ? 'block' : 'none';
+            document.getElementById('marketplaceTab').style.display = tabName === 'marketplace' ? 'block' : 'none';
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Simulate new activity
+        setTimeout(() => {
+            const feedTab = document.getElementById('feedTab');
+            const newActivity = document.createElement('div');
+            newActivity.className = 'activity-feed-item fade-in';
+            newActivity.innerHTML = `
+                <div class="activity-header">
+                    <div class="avatar" style="background: var(--sc-error);">DL</div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: var(--sc-space-2); margin-bottom: 4px;">
+                            <strong>Dave Lee</strong>
+                            <span class="presence-indicator online"></span>
+                            <span class="text-muted" style="font-size: 0.875rem;">• Just now</span>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.875rem;">posted in Skill Marketplace</div>
+                    </div>
+                </div>
+                <p>Looking for React mentor! Want to learn hooks and state management.</p>
+                <div class="activity-actions">
+                    <button class="action-btn"><span>👍</span><span>0</span></button>
+                    <button class="action-btn"><span>💬</span><span>0</span></button>
+                    <button class="action-btn"><span>🤝</span><span>Help</span></button>
+                </div>
+            `;
+            feedTab.insertBefore(newActivity, feedTab.firstChild);
+        }, 4000);
+    </script>
+</body>
+</html>

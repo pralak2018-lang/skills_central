@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills Central - Wireframe Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sc-primary: #1976D2;
+            --sc-primary-light: #42A5F5;
+            --sc-primary-dark: #1565C0;
+            --sc-secondary: #9C27B0;
+            --sc-success: #2E7D32;
+            --sc-warning: #ED6C02;
+            --sc-error: #D32F2F;
+            --sc-bg: #F5F5F5;
+            --sc-surface: #FFFFFF;
+            --sc-text: #212121;
+            --sc-text-muted: #757575;
+            --sc-shadow-md: 0 4px 6px rgba(0,0,0,0.16);
+            --sc-space-4: 16px;
+            --sc-space-6: 32px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: var(--sc-text);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+        }
+
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .wireframe-card {
+            background: var(--sc-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--sc-shadow-md);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wireframe-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.24);
+        }
+
+        .wireframe-preview {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wireframe-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .wireframe-preview span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .wireframe-content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .wireframe-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--sc-primary);
+        }
+
+        .wireframe-content p {
+            color: var(--sc-text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .wireframe-features {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .wireframe-features li {
+            padding: 4px 0;
+            color: var(--sc-text-muted);
+            font-size: 0.875rem;
+        }
+
+        .wireframe-features li::before {
+            content: "✓ ";
+            color: var(--sc-success);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .view-btn {
+            background: var(--sc-primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+            display: block;
+            text-decoration: none;
+        }
+
+        .view-btn:hover {
+            background: var(--sc-primary-dark);
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            opacity: 0.9;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--sc-secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .wireframe-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🎨 Skills Central Wireframes</h1>
+            <p>Interactive HTML prototypes of the next-generation skills platform</p>
+        </div>
+
+        <div class="wireframe-grid">
+            <!-- Dashboard -->
+            <a href="dashboard.html" class="wireframe-card">
+                <div class="wireframe-preview">
+                    <span>🏠</span>
+                </div>
+                <div class="wireframe-content">
+                    <span class="badge">CORE SCREEN</span>
+                    <h3>Enhanced Dashboard</h3>
+                    <p>Multi-column layout with AI recommendations, learning progress, recent activity, and achievements.</p>
+                    <ul class="wireframe-features">
+                        <li>Real-time progress updates</li>
+                        <li>AI-powered suggestions</li>
+                        <li>Activity feed integration</li>
+                        <li>Quick action cards</li>
+                    </ul>
+                    <span class="view-btn">View Wireframe →</span>
+                </div>
+            </a>
+
+            <!-- Assessment Screen -->
+            <a href="assessment.html" class="wireframe-card">
+                <div class="wireframe-preview">
+                    <span>📝</span>
+                </div>
+                <div class="wireframe-content">
+                    <span class="badge">CORE SCREEN</span>
+                    <h3>Assessment (Real-Time)</h3>
+                    <p>Self-assessment with live collaboration, presence indicators, and real-time comments.</p>
+                    <ul class="wireframe-features">
+                        <li>Live presence indicators (who's viewing)</li>
+                        <li>Real-time collaborative comments</li>
+                        <li>Auto-save with confidence ratings</li>
+                        <li>AI course recommendations</li>
+                    </ul>
+                    <span class="view-btn">View Wireframe →</span>
+                </div>
+            </a>
+
+            <!-- Manager Review -->
+            <a href="manager-review.html" class="wireframe-card">
+                <div class="wireframe-preview">
+                    <span>👔</span>
+                </div>
+                <div class="wireframe-content">
+                    <span class="badge">MANAGER TOOL</span>
+                    <h3>Manager Review</h3>
+                    <p>Side-by-side comparison view for reviewing team assessments with quick actions.</p>
+                    <ul class="wireframe-features">
+                        <li>Team overview with gap analysis</li>
+                        <li>Side-by-side self/manager comparison</li>
+                        <li>Quick "Agree" checkbox</li>
+                        <li>Keyboard navigation (N/P keys)</li>
+                    </ul>
+                    <span class="view-btn">View Wireframe →</span>
+                </div>
+            </a>
+
+            <!-- Learning Hub -->
+            <a href="learning-hub.html" class="wireframe-card">
+                <div class="wireframe-preview">
+                    <span>📚</span>
+                </div>
+                <div class="wireframe-content">
+                    <span class="badge">NEW FEATURE</span>
+                    <h3>Learning Hub</h3>
+                    <p>AI-generated learning paths with course recommendations and progress tracking.</p>
+                    <ul class="wireframe-features">
+                        <li>AI-generated personalized paths</li>
+                        <li>Course progress tracking (real-time)</li>
+                        <li>Multi-provider integration</li>
+                        <li>Certificate management</li>
+                    </ul>
+                    <span class="view-btn">View Wireframe →</span>
+                </div>
+            </a>
+
+            <!-- Social Hub -->
+            <a href="social-hub.html" class="wireframe-card">
+                <div class="wireframe-preview">
+                    <span>👥</span>
+                </div>
+                <div class="wireframe-content">
+                    <span class="badge">NEW FEATURE</span>
+                    <h3>Social Hub</h3>
+                    <p>Twitter-style activity feed, endorsements, mentoring, and skill marketplace.</p>
+                    <ul class="wireframe-features">
+                        <li>Live activity feed with reactions</li>
+                        <li>Peer endorsements</li>
+                        <li>Mentoring connections</li>
+                        <li>Skill marketplace (offer/seek help)</li>
+                    </ul>
+                    <span class="view-btn">View Wireframe →</span>
+                </div>
+            </a>
+
+            <!-- Gamification -->
+            <a href="gamification.html" class="wireframe-card">
+                <div class="wireframe-preview">
+                    <span>🏆</span>
+                </div>
+                <div class="wireframe-content">
+                    <span class="badge">NEW FEATURE</span>
+                    <h3>Achievements & Leaderboard</h3>
+                    <p>Badge collection, leaderboards with opt-out, and progress challenges.</p>
+                    <ul class="wireframe-features">
+                        <li>Badge collection with rarity tiers</li>
+                        <li>Leaderboard (global/role/team)</li>
+                        <li>Privacy controls (opt-out)</li>
+                        <li>Confetti celebrations 🎉</li>
+                    </ul>
+                    <span class="view-btn">View Wireframe →</span>
+                </div>
+            </a>
+
+            <!-- Design System -->
+            <a href="design-system.html" class="wireframe-card">
+                <div class="wireframe-preview">
+                    <span>🎨</span>
+                </div>
+                <div class="wireframe-content">
+                    <span class="badge">REFERENCE</span>
+                    <h3>Design System</h3>
+                    <p>Colors, typography, spacing, components, and animation patterns.</p>
+                    <ul class="wireframe-features">
+                        <li>Color palette (light/dark modes)</li>
+                        <li>Typography scale (Inter font)</li>
+                        <li>Component library showcase</li>
+                        <li>Animation catalog</li>
+                    </ul>
+                    <span class="view-btn">View Wireframe →</span>
+                </div>
+            </a>
+
+            <!-- Notifications -->
+            <a href="notifications.html" class="wireframe-card">
+                <div class="wireframe-preview">
+                    <span>🔔</span>
+                </div>
+                <div class="wireframe-content">
+                    <span class="badge">COMPONENT</span>
+                    <h3>Notifications Panel</h3>
+                    <p>Real-time notification system with quick actions and settings.</p>
+                    <ul class="wireframe-features">
+                        <li>Endorsements, comments, achievements</li>
+                        <li>Inline quick actions</li>
+                        <li>Notification preferences</li>
+                        <li>Sound & desktop notifications</li>
+                    </ul>
+                    <span class="view-btn">View Wireframe →</span>
+                </div>
+            </a>
+
+            <!-- Mobile View -->
+            <a href="mobile.html" class="wireframe-card">
+                <div class="wireframe-preview">
+                    <span>📱</span>
+                </div>
+                <div class="wireframe-content">
+                    <span class="badge">RESPONSIVE</span>
+                    <h3>Mobile Experience</h3>
+                    <p>Bottom navigation, full-width cards, touch-optimized interactions.</p>
+                    <ul class="wireframe-features">
+                        <li>Bottom navigation bar</li>
+                        <li>Swipe gestures</li>
+                        <li>Touch targets (48px min)</li>
+                        <li>Progressive image loading</li>
+                    </ul>
+                    <span class="view-btn">View Wireframe →</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p><strong>Skills Central</strong> | Version 2.0 (Enhanced)</p>
+            <p>Initiative: SKILL-CENTRAL-001 | Date: February 10, 2026</p>
+        </div>
+    </div>
+</body>
+</html>

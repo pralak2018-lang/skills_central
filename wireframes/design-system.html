@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System - Skills Central</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .design-section {
+            margin-bottom: var(--sc-space-8);
+        }
+
+        .color-swatch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--sc-space-4);
+        }
+
+        .color-swatch {
+            text-align: center;
+        }
+
+        .color-box {
+            height: 100px;
+            border-radius: 12px;
+            margin-bottom: var(--sc-space-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            box-shadow: var(--sc-shadow-md);
+        }
+
+        .typography-example {
+            margin-bottom: var(--sc-space-4);
+            padding: var(--sc-space-4);
+            background: var(--sc-surface);
+            border-radius: 8px;
+        }
+
+        .spacing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: var(--sc-space-4);
+        }
+
+        .spacing-box {
+            text-align: center;
+        }
+
+        .spacing-visual {
+            background: var(--sc-primary);
+            margin: 0 auto var(--sc-space-2);
+            border-radius: 4px;
+        }
+
+        .component-showcase {
+            padding: var(--sc-space-5);
+            background: var(--sc-surface);
+            border-radius: 12px;
+            margin-bottom: var(--sc-space-4);
+        }
+
+        .animation-demo {
+            width: 100px;
+            height: 100px;
+            background: var(--sc-primary);
+            border-radius: 8px;
+            margin: var(--sc-space-4) auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .animation-demo.fade {
+            animation: fadeIn 2s infinite;
+        }
+
+        .animation-demo.glow {
+            animation: badgeGlow 2s infinite;
+        }
+
+        .animation-demo.slide {
+            animation: slideIn 2s infinite;
+        }
+
+        @keyframes slideIn {
+            0%, 100% { transform: translateX(-20px); opacity: 0; }
+            50% { transform: translateX(0); opacity: 1; }
+        }
+
+        .code-block {
+            background: #2D2D2D;
+            color: #F8F8F2;
+            padding: var(--sc-space-4);
+            border-radius: 8px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+            margin-top: var(--sc-space-3);
+        }
+
+        .code-keyword {
+            color: #66D9EF;
+        }
+
+        .code-string {
+            color: #E6DB74;
+        }
+
+        .code-property {
+            color: #A6E22E;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">⚡ Skills Central</div>
+        <div class="header-actions">
+            <button class="btn btn-outline btn-small" onclick="window.location.href='index.html'">← Back to Gallery</button>
+            <button class="btn btn-small" onclick="toggleDarkMode()">🌙</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#colors" class="nav-link active">Colors</a></li>
+                <li class="nav-item"><a href="#typography" class="nav-link">Typography</a></li>
+                <li class="nav-item"><a href="#spacing" class="nav-link">Spacing</a></li>
+                <li class="nav-item"><a href="#buttons" class="nav-link">Buttons</a></li>
+                <li class="nav-item"><a href="#badges" class="nav-link">Badges</a></li>
+                <li class="nav-item"><a href="#cards" class="nav-link">Cards</a></li>
+                <li class="nav-item"><a href="#forms" class="nav-link">Forms</a></li>
+                <li class="nav-item"><a href="#animations" class="nav-link">Animations</a></li>
+            </ul>
+
+            <div style="margin-top: var(--sc-space-6); padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px;">
+                <h4 style="margin-bottom: var(--sc-space-2); font-size: 0.875rem;">Quick Reference</h4>
+                <div style="font-size: 0.875rem; color: var(--sc-muted);">
+                    <p style="margin-bottom: 8px;">🎨 8px grid system</p>
+                    <p style="margin-bottom: 8px;">📏 Inter font family</p>
+                    <p style="margin-bottom: 8px;">🎯 Material-UI inspired</p>
+                    <p>🌙 Dark mode support</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h1 style="margin-bottom: var(--sc-space-2);">Design System</h1>
+            <p class="text-muted" style="margin-bottom: var(--sc-space-6);">Complete reference for Skills Central UI components, colors, typography, and patterns.</p>
+
+            <!-- Colors Section -->
+            <div id="colors" class="design-section">
+                <div class="card">
+                    <h2 class="card-title mb-4">Color Palette</h2>
+
+                    <h3 style="margin-bottom: var(--sc-space-4); font-size: 1.1rem;">Primary Colors</h3>
+                    <div class="color-swatch-grid mb-6">
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #1976D2;">Primary</div>
+                            <div style="font-weight: 600;">#1976D2</div>
+                            <div class="text-muted">Azure Blue</div>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #1565C0;"  >Primary Dark</div>
+                            <div style="font-weight: 600;">#1565C0</div>
+                            <div class="text-muted">Hover state</div>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #42A5F5;">Primary Light</div>
+                            <div style="font-weight: 600;">#42A5F5</div>
+                            <div class="text-muted">Accent</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: var(--sc-space-4); font-size: 1.1rem;">Secondary & Accent</h3>
+                    <div class="color-swatch-grid mb-6">
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #9C27B0;">Secondary</div>
+                            <div style="font-weight: 600;">#9C27B0</div>
+                            <div class="text-muted">Purple</div>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #7C4DFF;">AI Highlight</div>
+                            <div style="font-weight: 600;">#7C4DFF</div>
+                            <div class="text-muted">AI features</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: var(--sc-space-4); font-size: 1.1rem;">Semantic Colors</h3>
+                    <div class="color-swatch-grid mb-6">
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #4CAF50;">Success</div>
+                            <div style="font-weight: 600;">#4CAF50</div>
+                            <div class="text-muted">On target</div>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #FF9800;">Warning</div>
+                            <div style="font-weight: 600;">#FF9800</div>
+                            <div class="text-muted">Gap exists</div>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #F44336;">Error</div>
+                            <div style="font-weight: 600;">#F44336</div>
+                            <div class="text-muted">Critical</div>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #2196F3; color: white;">Info</div>
+                            <div style="font-weight: 600;">#2196F3</div>
+                            <div class="text-muted">Information</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: var(--sc-space-4); font-size: 1.1rem;">Neutral Colors</h3>
+                    <div class="color-swatch-grid">
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #FFFFFF; color: #212121; border: 1px solid #E0E0E0;">Background</div>
+                            <div style="font-weight: 600;">#FFFFFF</div>
+                            <div class="text-muted">Light mode</div>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #F5F5F5; color: #212121;">Surface</div>
+                            <div style="font-weight: 600;">#F5F5F5</div>
+                            <div class="text-muted">Cards</div>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #212121;">Text</div>
+                            <div style="font-weight: 600;">#212121</div>
+                            <div class="text-muted">Primary text</div>
+                        </div>
+                        <div class="color-swatch">
+                            <div class="color-box" style="background: #757575;">Muted</div>
+                            <div style="font-weight: 600;">#757575</div>
+                            <div class="text-muted">Secondary text</div>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+<span class="code-keyword">:root</span> {
+  <span class="code-property">--sc-primary</span>: <span class="code-string">#1976D2</span>;
+  <span class="code-property">--sc-secondary</span>: <span class="code-string">#9C27B0</span>;
+  <span class="code-property">--sc-success</span>: <span class="code-string">#4CAF50</span>;
+  <span class="code-property">--sc-warning</span>: <span class="code-string">#FF9800</span>;
+  <span class="code-property">--sc-error</span>: <span class="code-string">#F44336</span>;
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typography Section -->
+            <div id="typography" class="design-section">
+                <div class="card">
+                    <h2 class="card-title mb-4">Typography</h2>
+                    <p class="text-muted mb-6">Based on Inter font family with system fallbacks.</p>
+
+                    <div class="typography-example">
+                        <h1>Heading 1 - Skills Central</h1>
+                        <div class="text-muted" style="margin-top: 8px;">32px / 2rem • 700 weight • 1.2 line-height</div>
+                    </div>
+
+                    <div class="typography-example">
+                        <h2>Heading 2 - Section Title</h2>
+                        <div class="text-muted" style="margin-top: 8px;">24px / 1.5rem • 700 weight • 1.3 line-height</div>
+                    </div>
+
+                    <div class="typography-example">
+                        <h3>Heading 3 - Card Title</h3>
+                        <div class="text-muted" style="margin-top: 8px;">20px / 1.25rem • 600 weight • 1.4 line-height</div>
+                    </div>
+
+                    <div class="typography-example">
+                        <h4>Heading 4 - Subsection</h4>
+                        <div class="text-muted" style="margin-top: 8px;">18px / 1.125rem • 600 weight • 1.4 line-height</div>
+                    </div>
+
+                    <div class="typography-example">
+                        <p>Body text - This is the standard body text used throughout the application. It's optimized for readability with good contrast and comfortable line height.</p>
+                        <div class="text-muted" style="margin-top: 8px;">16px / 1rem • 400 weight • 1.6 line-height</div>
+                    </div>
+
+                    <div class="typography-example">
+                        <p class="text-muted">Muted text - Used for secondary information, timestamps, and helper text.</p>
+                        <div class="text-muted" style="margin-top: 8px;">16px / 1rem • 400 weight • Color: #757575</div>
+                    </div>
+
+                    <div class="typography-example">
+                        <small>Small text - Used for captions, labels, and fine print.</small>
+                        <div class="text-muted" style="margin-top: 8px;">14px / 0.875rem • 400 weight</div>
+                    </div>
+
+                    <div class="code-block">
+<span class="code-keyword">body</span> {
+  <span class="code-property">font-family</span>: <span class="code-string">'Inter'</span>, -apple-system, system-ui, sans-serif;
+  <span class="code-property">font-size</span>: <span class="code-string">16px</span>;
+  <span class="code-property">line-height</span>: <span class="code-string">1.6</span>;
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spacing Section -->
+            <div id="spacing" class="design-section">
+                <div class="card">
+                    <h2 class="card-title mb-4">Spacing System</h2>
+                    <p class="text-muted mb-6">Based on 8px grid system for consistent rhythm.</p>
+
+                    <div class="spacing-grid">
+                        <div class="spacing-box">
+                            <div class="spacing-visual" style="width: 8px; height: 8px;"></div>
+                            <div style="font-weight: 600;">space-1</div>
+                            <div class="text-muted">8px / 0.5rem</div>
+                        </div>
+                        <div class="spacing-box">
+                            <div class="spacing-visual" style="width: 16px; height: 16px;"></div>
+                            <div style="font-weight: 600;">space-2</div>
+                            <div class="text-muted">16px / 1rem</div>
+                        </div>
+                        <div class="spacing-box">
+                            <div class="spacing-visual" style="width: 24px; height: 24px;"></div>
+                            <div style="font-weight: 600;">space-3</div>
+                            <div class="text-muted">24px / 1.5rem</div>
+                        </div>
+                        <div class="spacing-box">
+                            <div class="spacing-visual" style="width: 32px; height: 32px;"></div>
+                            <div style="font-weight: 600;">space-4</div>
+                            <div class="text-muted">32px / 2rem</div>
+                        </div>
+                        <div class="spacing-box">
+                            <div class="spacing-visual" style="width: 40px; height: 40px;"></div>
+                            <div style="font-weight: 600;">space-5</div>
+                            <div class="text-muted">40px / 2.5rem</div>
+                        </div>
+                        <div class="spacing-box">
+                            <div class="spacing-visual" style="width: 48px; height: 48px;"></div>
+                            <div style="font-weight: 600;">space-6</div>
+                            <div class="text-muted">48px / 3rem</div>
+                        </div>
+                    </div>
+
+                    <div class="code-block">
+<span class="code-keyword">:root</span> {
+  <span class="code-property">--sc-space-1</span>: <span class="code-string">8px</span>;
+  <span class="code-property">--sc-space-2</span>: <span class="code-string">16px</span>;
+  <span class="code-property">--sc-space-3</span>: <span class="code-string">24px</span>;
+  <span class="code-property">--sc-space-4</span>: <span class="code-string">32px</span>;
+  <span class="code-property">--sc-space-5</span>: <span class="code-string">40px</span>;
+  <span class="code-property">--sc-space-6</span>: <span class="code-string">48px</span>;
+}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons Section -->
+            <div id="buttons" class="design-section">
+                <div class="card">
+                    <h2 class="card-title mb-4">Buttons</h2>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Primary Buttons</h4>
+                        <div style="display: flex; gap: var(--sc-space-3); flex-wrap: wrap;">
+                            <button class="btn btn-primary">Primary</button>
+                            <button class="btn btn-primary btn-small">Small</button>
+                            <button class="btn btn-primary" disabled>Disabled</button>
+                        </div>
+                    </div>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Secondary Buttons</h4>
+                        <div style="display: flex; gap: var(--sc-space-3); flex-wrap: wrap;">
+                            <button class="btn">Secondary</button>
+                            <button class="btn btn-small">Small</button>
+                            <button class="btn" disabled>Disabled</button>
+                        </div>
+                    </div>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Outline Buttons</h4>
+                        <div style="display: flex; gap: var(--sc-space-3); flex-wrap: wrap;">
+                            <button class="btn btn-outline">Outline</button>
+                            <button class="btn btn-outline btn-small">Small</button>
+                            <button class="btn btn-outline" disabled>Disabled</button>
+                        </div>
+                    </div>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Icon Buttons</h4>
+                        <div style="display: flex; gap: var(--sc-space-3); flex-wrap: wrap;">
+                            <button class="btn btn-primary">🔔 Notifications</button>
+                            <button class="btn">👤 Profile</button>
+                            <button class="btn btn-outline">🌙 Dark Mode</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Section -->
+            <div id="badges" class="design-section">
+                <div class="card">
+                    <h2 class="card-title mb-4">Badges</h2>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Status Badges</h4>
+                        <div style="display: flex; gap: var(--sc-space-3); flex-wrap: wrap;">
+                            <span class="badge badge-success">Completed</span>
+                            <span class="badge badge-warning">In Progress</span>
+                            <span class="badge badge-error">Overdue</span>
+                            <span class="badge badge-info">New</span>
+                            <span class="badge">Default</span>
+                        </div>
+                    </div>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Achievement Badges</h4>
+                        <div style="display: flex; gap: var(--sc-space-3); flex-wrap: wrap;">
+                            <span style="padding: 8px 16px; background: rgba(25, 118, 210, 0.2); color: var(--sc-primary); border-radius: 16px; font-weight: 600;">RARE</span>
+                            <span style="padding: 8px 16px; background: rgba(156, 39, 176, 0.2); color: var(--sc-secondary); border-radius: 16px; font-weight: 600;">EPIC</span>
+                            <span style="padding: 8px 16px; background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 107, 0, 0.3)); color: #FF6B00; border-radius: 16px; font-weight: 600;">LEGENDARY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards Section -->
+            <div id="cards" class="design-section">
+                <div class="card">
+                    <h2 class="card-title mb-4">Cards</h2>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Basic Card</h4>
+                        <div class="card" style="max-width: 400px;">
+                            <h3 class="card-title">Card Title</h3>
+                            <p class="text-muted">This is a basic card component with title and content.</p>
+                            <button class="btn btn-primary" style="margin-top: var(--sc-space-3);">Action</button>
+                        </div>
+                    </div>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">AI Recommendation Card</h4>
+                        <div class="card" style="max-width: 400px; border-color: var(--sc-secondary); border-width: 2px;">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: var(--sc-space-3);">
+                                <span>🤖</span>
+                                <span style="font-weight: 600; color: var(--sc-secondary);">AI Recommendation</span>
+                            </div>
+                            <h3 class="card-title">Advanced React Patterns</h3>
+                            <p class="text-muted">Based on your C# gap, we recommend this course.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forms Section -->
+            <div id="forms" class="design-section">
+                <div class="card">
+                    <h2 class="card-title mb-4">Form Elements</h2>
+
+                    <div class="component-showcase">
+                        <div style="max-width: 400px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Text Input</label>
+                            <input type="text" placeholder="Enter text..." style="width: 100%; padding: 12px; border: 1px solid var(--sc-border); border-radius: 6px; font-family: inherit; font-size: 1rem;">
+                        </div>
+                    </div>
+
+                    <div class="component-showcase">
+                        <div style="max-width: 400px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Textarea</label>
+                            <textarea placeholder="Enter comments..." style="width: 100%; padding: 12px; border: 1px solid var(--sc-border); border-radius: 6px; font-family: inherit; font-size: 1rem; resize: vertical;" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="component-showcase">
+                        <div style="max-width: 400px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 600;">Select Dropdown</label>
+                            <select style="width: 100%; padding: 12px; border: 1px solid var(--sc-border); border-radius: 6px; font-family: inherit; font-size: 1rem;">
+                                <option>Option 1</option>
+                                <option>Option 2</option>
+                                <option>Option 3</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="component-showcase">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+                            <span>Checkbox option</span>
+                        </label>
+                    </div>
+
+                    <div class="component-showcase">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="text-muted" style="margin-top: 8px;">Progress Bar - 65%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animations Section -->
+            <div id="animations" class="design-section">
+                <div class="card">
+                    <h2 class="card-title mb-4">Animations</h2>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Fade In</h4>
+                        <div class="animation-demo fade">fadeIn</div>
+                        <p class="text-muted text-center">2s infinite loop</p>
+                    </div>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Badge Glow</h4>
+                        <div class="animation-demo glow">badgeGlow</div>
+                        <p class="text-muted text-center">2s infinite pulsing glow</p>
+                    </div>
+
+                    <div class="component-showcase">
+                        <h4 style="margin-bottom: var(--sc-space-3);">Slide In</h4>
+                        <div class="animation-demo slide">slideIn</div>
+                        <p class="text-muted text-center">2s infinite slide from left</p>
+                    </div>
+
+                    <div class="code-block">
+<span class="code-keyword">@keyframes</span> <span class="code-property">fadeIn</span> {
+  <span class="code-keyword">from</span> { <span class="code-property">opacity</span>: <span class="code-string">0</span>; }
+  <span class="code-keyword">to</span> { <span class="code-property">opacity</span>: <span class="code-string">1</span>; }
+}
+
+<span class="code-keyword">@keyframes</span> <span class="code-property">badgeGlow</span> {
+  0%, 100% { <span class="code-property">box-shadow</span>: 0 0 20px <span class="code-string">rgba(25, 118, 210, 0.6)</span>; }
+  50% { <span class="code-property">box-shadow</span>: 0 0 40px <span class="code-string">rgba(25, 118, 210, 1)</span>; }
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Smooth scroll for sidebar links
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

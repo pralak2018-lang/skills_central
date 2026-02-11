@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Skills Central</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--sc-primary) 0%, var(--sc-primary-dark) 100%);
+            color: white;
+            padding: var(--sc-space-6);
+            border-radius: 12px;
+            margin-bottom: var(--sc-space-5);
+        }
+
+        .welcome-banner h2 {
+            font-size: 2rem;
+            margin-bottom: var(--sc-space-4);
+        }
+
+        .welcome-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--sc-space-5);
+            margin-top: var(--sc-space-4);
+        }
+
+        .welcome-stat {
+            display: flex;
+            align-items: center;
+            gap: var(--sc-space-3);
+        }
+
+        .welcome-stat .icon {
+            font-size: 2rem;
+        }
+
+        .ai-card {
+            border: 2px solid var(--sc-ai-highlight);
+            background: linear-gradient(135deg, rgba(124, 77, 255, 0.05), rgba(156, 39, 176, 0.05));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-card::before {
+            content: "🤖 AI";
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--sc-ai-highlight);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .course-list {
+            list-style: none;
+            margin-top: var(--sc-space-4);
+        }
+
+        .course-item {
+            display: flex;
+            align-items: center;
+            gap: var(--sc-space-3);
+            padding: var(--sc-space-3);
+            margin-bottom: var(--sc-space-2);
+            background: var(--sc-bg);
+            border-radius: 8px;
+        }
+
+        .course-item .status-icon {
+            font-size: 1.5rem;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: var(--sc-space-3);
+            padding: var(--sc-space-4);
+            border-bottom: 1px solid var(--sc-border);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--sc-primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--sc-text-muted);
+        }
+
+        .achievement-badge {
+            text-align: center;
+            padding: var(--sc-space-4);
+            border: 2px solid var(--sc-border);
+            border-radius: 12px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .achievement-badge:hover {
+            border-color: var(--sc-secondary);
+            transform: translateY(-2px);
+        }
+
+        .achievement-badge .icon {
+            font-size: 3rem;
+            margin-bottom: var(--sc-space-2);
+        }
+
+        .achievement-badge.new {
+            border-color: var(--sc-secondary);
+            animation: badgeGlow 2s infinite;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: var(--sc-font-bold);
+            color: var(--sc-primary);
+        }
+
+        .online-users {
+            list-style: none;
+            margin-top: var(--sc-space-4);
+        }
+
+        .online-user {
+            display: flex;
+            align-items: center;
+            gap: var(--sc-space-2);
+            padding: var(--sc-space-2) 0;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">⚡ Skills Central</div>
+        <div class="header-actions">
+            <button class="btn btn-outline btn-small" onclick="window.location.href='index.html'">← Back to Gallery</button>
+            <button class="btn btn-small">🔔 3</button>
+            <button class="btn btn-small" onclick="toggleDarkMode()">🌙</button>
+            <button class="btn btn-primary btn-small">👤 John Doe</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link active">🏠 Dashboard</a></li>
+                <li class="nav-item"><a href="assessment.html" class="nav-link">📝 Assessment</a></li>
+                <li class="nav-item"><a href="learning-hub.html" class="nav-link">📚 Learning</a></li>
+                <li class="nav-item"><a href="social-hub.html" class="nav-link">👥 Social</a></li>
+                <li class="nav-item"><a href="gamification.html" class="nav-link">🏆 Achievements</a></li>
+            </ul>
+
+            <div style="margin-top: var(--sc-space-6); padding-top: var(--sc-space-4); border-top: 1px solid var(--sc-border);">
+                <h4 style="margin-bottom: var(--sc-space-3); font-size: 0.875rem;">ONLINE NOW</h4>
+                <ul class="online-users">
+                    <li class="online-user">
+                        <span class="presence-indicator online"></span>
+                        Alice Smith
+                    </li>
+                    <li class="online-user">
+                        <span class="presence-indicator online"></span>
+                        Bob Johnson
+                    </li>
+                    <li class="online-user">
+                        <span class="presence-indicator offline"></span>
+                        Carol White
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h1 style="margin-bottom: var(--sc-space-6);">Dashboard</h1>
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <h2>Hey John! 👋 You're doing great!</h2>
+                <div class="welcome-stats">
+                    <div class="welcome-stat">
+                        <span class="icon">📝</span>
+                        <div>
+                            <div style="font-size: 0.875rem; opacity: 0.9;">Assessment</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;">80% complete</div>
+                        </div>
+                    </div>
+                    <div class="welcome-stat">
+                        <span class="icon">📚</span>
+                        <div>
+                            <div style="font-size: 0.875rem; opacity: 0.9;">Learning Path</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;">60% (8 hrs left)</div>
+                        </div>
+                    </div>
+                    <div class="welcome-stat">
+                        <span class="icon">❤️</span>
+                        <div>
+                            <div style="font-size: 0.875rem; opacity: 0.9;">Endorsements</div>
+                            <div style="font-size: 1.5rem; font-weight: bold;">3 new this week 🎉</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" style="margin-top: var(--sc-space-5); background: white; color: var(--sc-primary);">Continue Assessment →</button>
+            </div>
+
+            <!-- Row 1: Assessment + AI Card -->
+            <div class="grid-2 mb-6">
+                <!-- Current Assessment -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Current Assessment</h3>
+                        <p class="card-subtitle">H1 2026 Cycle</p>
+                    </div>
+                    <div style="margin-bottom: var(--sc-space-4);">
+                        <div class="flex-between mb-4">
+                            <span>Progress</span>
+                            <span style="font-weight: bold;">16/20 skills (80%)</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill success" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: var(--sc-space-3); font-size: 0.875rem;">Top Gaps</h4>
+                        <div style="display: flex; flex-direction: column; gap: var(--sc-space-2);">
+                            <div class="flex-between" style="padding: var(--sc-space-2); background: var(--sc-bg); border-radius: 6px;">
+                                <span>C# <span class="badge badge-warning">-1 level</span></span>
+                                <button class="btn btn-outline btn-small">Close Gap</button>
+                            </div>
+                            <div class="flex-between" style="padding: var(--sc-space-2); background: var(--sc-bg); border-radius: 6px;">
+                                <span>Azure <span class="badge badge-warning">-1 level</span></span>
+                                <button class="btn btn-outline btn-small">Close Gap</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: var(--sc-space-5);">Continue →</button>
+                </div>
+
+                <!-- AI Suggestions -->
+                <div class="card ai-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Suggested For You</h3>
+                        <p class="card-subtitle">AI-powered recommendations</p>
+                    </div>
+                    <div style="text-align: center; padding: var(--sc-space-6);">
+                        <div style="font-size: 4rem; margin-bottom: var(--sc-space-4);">📘</div>
+                        <h4 style="margin-bottom: var(--sc-space-2);">Learn React Hooks</h4>
+                        <p class="text-muted" style="margin-bottom: var(--sc-space-4);">Based on your current skill gaps and peer trends</p>
+                        <div style="display: flex; gap: var(--sc-space-2); justify-content: center; flex-wrap: wrap;">
+                            <span class="badge badge-info">3 hours</span>
+                            <span class="badge badge-info">LinkedIn Learning</span>
+                            <span class="badge badge-info">⭐ 4.8/5</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Start Learning →</button>
+                </div>
+            </div>
+
+            <!-- Row 2: Learning Progress + Recent Activity -->
+            <div class="grid-2 mb-6">
+                <!-- Learning Paths -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Learning Paths</h3>
+                        <p class="card-subtitle">Active Path: "React Mastery"</p>
+                    </div>
+                    <div style="margin-bottom: var(--sc-space-4);">
+                        <div class="flex-between mb-4">
+                            <span>Overall Progress</span>
+                            <span style="font-weight: bold;">60% Complete</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <ul class="course-list">
+                        <li class="course-item">
+                            <span class="status-icon">✅</span>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 500;">React Basics</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">Completed Feb 8</div>
+                            </div>
+                        </li>
+                        <li class="course-item">
+                            <span class="status-icon">✅</span>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 500;">React Hooks</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">Completed Feb 9</div>
+                            </div>
+                        </li>
+                        <li class="course-item" style="background: rgba(25, 118, 210, 0.05); border: 2px solid var(--sc-primary);">
+                            <span class="status-icon">▶️</span>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 500;">React Performance</div>
+                                <div class="text-muted" style="font-size: 0.875rem;">⏱ 3 hours left</div>
+                                <div class="progress-bar" style="margin-top: var(--sc-space-2);">
+                                    <div class="progress-fill" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: var(--sc-space-4);">Continue Course →</button>
+                </div>
+
+                <!-- Recent Activity Feed -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Activity</h3>
+                        <p class="card-subtitle">What's happening</p>
+                    </div>
+                    <div style="max-height: 350px; overflow-y: auto;">
+                        <div class="activity-item fade-in">
+                            <div class="activity-avatar">AS</div>
+                            <div class="activity-content">
+                                <div><strong>Alice Smith</strong> endorsed you for <strong>React</strong> ❤️</div>
+                                <div class="activity-time">5 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item fade-in">
+                            <div class="activity-avatar" style="background: var(--sc-secondary);">YOU</div>
+                            <div class="activity-content">
+                                <div>You earned the <strong>🏆 Early Bird</strong> badge</div>
+                                <div class="activity-time">1 hour ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item fade-in">
+                            <div class="activity-avatar">BJ</div>
+                            <div class="activity-content">
+                                <div><strong>Bob Johnson</strong> completed "Advanced TypeScript"</div>
+                                <div class="activity-time">2 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: var(--sc-space-4);">View All →</button>
+                </div>
+            </div>
+
+            <!-- Row 3: Achievements + Social -->
+            <div class="grid-2">
+                <!-- Recent Badges -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Badges</h3>
+                        <p class="card-subtitle">Keep up the great work!</p>
+                    </div>
+                    <div class="grid-3" style="margin-bottom: var(--sc-space-4);">
+                        <div class="achievement-badge new">
+                            <div class="icon">🏆</div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">Early Bird</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">50 pts</div>
+                            <span class="badge badge-warning" style="margin-top: 8px;">NEW!</span>
+                        </div>
+                        <div class="achievement-badge">
+                            <div class="icon">🌟</div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">Perfectionist</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">100 pts</div>
+                        </div>
+                        <div class="achievement-badge">
+                            <div class="icon">💼</div>
+                            <div style="font-weight: 600; margin-bottom: 4px;">Team Player</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">75 pts</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px;">
+                        <div class="stat-value">350</div>
+                        <div class="text-muted">Total Points</div>
+                        <div style="margin-top: var(--sc-space-2);">Rank: <strong>#2/50</strong> in role</div>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: var(--sc-space-4);">View Leaderboard →</button>
+                </div>
+
+                <!-- Social Impact -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Your Impact</h3>
+                        <p class="card-subtitle">Social connections</p>
+                    </div>
+                    <div class="grid-2" style="margin-bottom: var(--sc-space-5);">
+                        <div style="text-align: center; padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px;">
+                            <div class="stat-value" style="color: var(--sc-secondary);">8</div>
+                            <div class="text-muted">Endorsements Received</div>
+                        </div>
+                        <div style="text-align: center; padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px;">
+                            <div class="stat-value" style="color: var(--sc-success);">5</div>
+                            <div class="text-muted">Endorsements Given</div>
+                        </div>
+                    </div>
+                    <div style="padding: var(--sc-space-4); background: var(--sc-bg); border-radius: 8px; margin-bottom: var(--sc-space-4);">
+                        <h4 style="margin-bottom: var(--sc-space-3); font-size: 0.875rem;">Mentoring</h4>
+                        <div class="flex-between">
+                            <span>Active connections:</span>
+                            <strong>2</strong>
+                        </div>
+                        <div class="flex-between" style="margin-top: var(--sc-space-2);">
+                            <span>Total sessions:</span>
+                            <strong>5</strong>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Find a Mentor →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Simulate real-time update
+        setTimeout(() => {
+            const activityFeed = document.querySelector('.card:has(.activity-item)');
+            if (activityFeed) {
+                const newActivity = document.createElement('div');
+                newActivity.className = 'activity-item fade-in';
+                newActivity.innerHTML = `
+                    <div class="activity-avatar">CW</div>
+                    <div class="activity-content">
+                        <div><strong>Carol White</strong> requested mentoring for <strong>Azure</strong></div>
+                        <div class="activity-time">Just now</div>
+                    </div>
+                `;
+                activityFeed.querySelector('div[style*="overflow"]').prepend(newActivity);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

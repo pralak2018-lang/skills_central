@@ -1,0 +1,87 @@
+{
+  "hosting_model": "Public Cloud",
+  "cloud_provider": "Microsoft Azure",
+  "backend": {
+    "language": "C# (.NET 8)",
+    "framework": "ASP.NET Core Web API",
+    "key_libraries": [
+      "Microsoft.Identity.Web (Azure AD SSO)",
+      "Entity Framework Core (ORM)",
+      "AutoMapper",
+      "FluentValidation",
+      "Serilog"
+    ]
+  },
+  "frontend": {
+    "framework": "React 18 with TypeScript",
+    "state_management": "React Context API + React Query",
+    "ui_library": "Material-UI (MUI) v5",
+    "key_libraries": [
+      "@azure/msal-react (Azure AD authentication)",
+      "React Hook Form",
+      "React Query",
+      "Recharts or MUI Data Grid",
+      "React Router v6"
+    ]
+  },
+  "database": {
+    "type": "Relational (SQL)",
+    "technology": "Azure SQL Database (PaaS)",
+    "encryption": "Transparent Data Encryption (TDE) enabled by default"
+  },
+  "infrastructure": {
+    "containerization": "Docker",
+    "orchestration": "Azure App Service (managed container hosting)",
+    "iac": "Azure Bicep",
+    "key_services": [
+      "Azure App Service (backend API)",
+      "Azure Static Web Apps or App Service (frontend)",
+      "Azure SQL Database",
+      "Azure Key Vault",
+      "Azure Active Directory",
+      "Azure Application Insights",
+      "Azure Container Registry"
+    ]
+  },
+  "devops": {
+    "ci_cd": "Azure DevOps (Azure Pipelines)",
+    "version_control": "Git (Azure Repos or GitHub)",
+    "artifact_repository": "Azure Container Registry",
+    "pipeline_stages": [
+      "Build (compile .NET, build React, create Docker images)",
+      "Test (unit, integration, security scans)",
+      "Publish (push to Container Registry)",
+      "Deploy (dev → test → prod with approvals)"
+    ]
+  },
+  "justification_summary": "Stack selected for Azure-native integration, enterprise security (SSO with Azure AD, encryption, RBAC), performance requirements (2-second page loads, 5-second heat maps), and medium-term maintainability (2-5 years). .NET Core provides strong Azure integration and enterprise maturity. React offers best-in-class UI/visualization ecosystem. Azure SQL Database delivers managed relational data with encryption by default. App Service PaaS reduces operational overhead for pilot scale (10-50 users) with clear path to 500+ users and eventual SaaS multi-tenancy.",
+  "identified_risks": [
+    {
+      "risk": ".NET Learning Curve for Future Team",
+      "severity": "LOW-MEDIUM",
+      "mitigation": ".NET well-documented; hire contractors with .NET/Azure expertise for initial build"
+    },
+    {
+      "risk": "Azure Lock-In",
+      "severity": "LOW",
+      "mitigation": "Use abstractions to minimize direct Azure SDK usage; containerization enables portability"
+    },
+    {
+      "risk": "Cost Overruns in Production",
+      "severity": "MEDIUM",
+      "mitigation": "Start with Basic/Standard tiers; monitor costs; plan budget for scale to 500 users"
+    },
+    {
+      "risk": "Heat Map Performance at Scale",
+      "severity": "LOW",
+      "mitigation": "Implement pagination, filtering, or virtualization if performance degrades"
+    },
+    {
+      "risk": "Azure AD Integration Complexity",
+      "severity": "MEDIUM",
+      "mitigation": "Engage IT/Identity team early for Azure AD app registration; test SSO in dev"
+    }
+  ],
+  "governance_status": "APPROVED",
+  "notes": "This stack becomes official baseline for Technical Strategy and Architecture Baseline. Any deviation requires formal justification, risk assessment, and approval by Solution Architect and Engineering Lead."
+}
